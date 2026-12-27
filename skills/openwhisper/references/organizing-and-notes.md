@@ -1,9 +1,9 @@
 # Organizing History, Agent Notes & External Knowledge Bases
 
-OpenWhisper gives agents a clean "best of both worlds" model for organizing
+wjdwisper gives agents a clean "best of both worlds" model for organizing
 transcriptions, meetings, and walkthroughs:
 
-1. **Inside OpenWhisper (visible to the user on demand, zero UI clutter)**:
+1. **Inside wjdwisper (visible to the user on demand, zero UI clutter)**:
    - Descriptive `title` on local transcriptions and finished meetings.
    - Structured `record_annotation` attached to any local `transcription`,
      `meeting`, or `walkthrough`:
@@ -16,12 +16,12 @@ transcriptions, meetings, and walkthroughs:
      **Agent Notes** button inside the record viewer — unannotated records stay
      completely untouched, and original transcript text is never modified.
 2. **In Your Own External Database (Obsidian, Notion, Linear, SQLite, memory store)**:
-   - Every OpenWhisper record has a permanent, unique identifier (plus an easy local ref):
+   - Every wjdwisper record has a permanent, unique identifier (plus an easy local ref):
      - Transcription: UUID (`record_id`, also addressable as `R-001` for quick records or `U-001` for uploads)
      - Meeting: `m_<hex>` (`meeting_id`, also addressable as `M-001`)
      - Walkthrough: folder ID (`YYYY-MM-DD_HH-MM-SS`, also addressable as `W-001` or `#001`)
-   - Store OpenWhisper's `(record_kind, record_id)` in your external store AND
-     write a lightweight `external_refs` pointer back onto the OpenWhisper record:
+   - Store wjdwisper's `(record_kind, record_id)` in your external store AND
+     write a lightweight `external_refs` pointer back onto the wjdwisper record:
      ```json
      {
        "system": "obsidian",
@@ -35,7 +35,7 @@ transcriptions, meetings, and walkthroughs:
        process ONLY new records without rescanning everything.
      - You can call `list_annotations(external_system="obsidian")` to see every
        record already synced to your vault.
-     - The user can click `✦ Note` inside OpenWhisper to see a quick summary and
+     - The user can click `✦ Note` inside wjdwisper to see a quick summary and
        jump straight to where you filed it.
 
 ## Recommended Organizing Playbook
@@ -76,7 +76,7 @@ the user wants to review your plan, then call again with `dry_run=false`:
       "title": "MCP Skills Spec Design Notes",
       "summary": "Brainstormed SEP-2640 skill bundling and unobtrusive agent notes.",
       "tags": ["project:openwhisper", "mcp", "design"],
-      "notes": "- Ship OpenWhisper skill via SEP-2640 (`io.modelcontextprotocol/skills`)\n- Keep agent notes behind a clean button so History cards stay uncluttered",
+      "notes": "- Ship wjdwisper skill via SEP-2640 (`io.modelcontextprotocol/skills`)\n- Keep agent notes behind a clean button so History cards stay uncluttered",
       "external_refs": [
         {"system": "agent-kb", "id": "note-2026-11-25-01", "label": "MCP Skills Design"}
       ],

@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Version=1.0
-Name=OpenWhisper
+Name=wjdwisper
 GenericName=Speech-to-Text
 Comment=Record audio and transcribe speech to text
 Exec=openwhisper %u

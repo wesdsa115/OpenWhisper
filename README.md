@@ -1,4 +1,4 @@
-# OpenWhisper
+# wjdwisper
 
 A desktop app for dictation, audio-file transcription, and meeting notes on Windows, macOS, and Linux. Transcribe with local speech models, a speech server you run, or a cloud API, then optionally use AI, including models you run yourself, to clean up the text.
 
@@ -9,7 +9,7 @@ Use a [packaged release](#install) with bundled Python and dependencies, or [run
 **Feedback:** If you’re unhappy with any part of the app, please [open a GitHub issue](https://github.com/Knuckles92/OpenWhisper/issues) and I’ll do my best to make it right ASAP.
 
 <p align="center">
-  <img width="724" alt="OpenWhisper Quick Record with Parakeet Unified, transcribe.cpp, AI cleanup, live preview, and audio upload" src="docs/screenshots/01-quick-record-idle.png" />
+  <img width="724" alt="wjdwisper Quick Record with Parakeet Unified, transcribe.cpp, AI cleanup, live preview, and audio upload" src="docs/screenshots/01-quick-record-idle.png" />
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@ Use a [packaged release](#install) with bundled Python and dependencies, or [run
 </p>
 
 <p align="center">
-  <img width="880" alt="OpenWhisper | Remote Engine — One GPU host. Every computer you own.: Quick Record on a laptop using a desktop's Parakeet engine, and the desktop's Host Mode Signal flow view showing paired computers, live decoding waveform, and stats" src="docs/screenshots/remote-engine-divider.png" />
+  <img width="880" alt="wjdwisper | Remote Engine — One GPU host. Every computer you own.: Quick Record on a laptop using a desktop's Parakeet engine, and the desktop's Host Mode Signal flow view showing paired computers, live decoding waveform, and stats" src="docs/screenshots/remote-engine-divider.png" />
 </p>
 
 ## What it does
@@ -48,7 +48,7 @@ Download a package from [Releases](https://github.com/Knuckles92/OpenWhisper/rel
 | Platform | Install |
 | --- | --- |
 | Windows | Run `OpenWhisper-Setup-<version>.exe` (slim; downloads your speech model on first use) or `OpenWhisper-AllInOne-Setup-<version>.exe` (ready offline out of the box). Installs per-user without admin rights and upgrades in place. |
-| macOS | Open the `.dmg` and drag OpenWhisper into Applications. Requires Apple Silicon and macOS 14+. Both the full app and Client are signed with Developer ID and notarized by Apple. Intel Macs run [from source](#run-from-source). |
+| macOS | Open the `.dmg` and drag wjdwisper into Applications. Requires Apple Silicon and macOS 14+. Both the full app and Client are signed with Developer ID and notarized by Apple. Intel Macs run [from source](#run-from-source). |
 | Linux | Install the `.deb` on Debian 12+ / Ubuntu 22.04+, or `.pkg.tar.zst` on Arch-compatible distributions (`OpenWhisper-*` slim or `OpenWhisper-AllInOne-*`). Requires x86_64. |
 
 On Linux, install with your package manager (replacing `<version>` with your download):
@@ -83,7 +83,7 @@ Use **Git** and **uv** on Windows, Apple Silicon Macs (macOS 14+), and Linux. On
 
 ```bash
 git clone https://github.com/Knuckles92/OpenWhisper
-cd OpenWhisper
+cd wjdwisper
 uv sync --locked
 ```
 
@@ -91,7 +91,7 @@ uv sync --locked
 
 ### Launch the app
 
-From your `OpenWhisper` checkout folder:
+From your `wjdwisper` checkout folder:
 
 **Windows (PowerShell):**
 
@@ -120,14 +120,14 @@ Run `.\install.cmd` (PowerShell on Windows) or `./install.sh` (macOS/Linux) once
 
 ## Updates
 
-Packaged installs check GitHub Releases on launch and every 4 hours (sending only the app version) and show an **Update to x.y.z** button when a newer build is available. Check manually via **OpenWhisper → Check for Updates** (macOS) or **Help → Check for Updates** (Windows/Linux), or turn off automatic checks in **Settings → App → General → Updates**. Opt into prereleases with **Get beta updates** in the same section (see [Beta releases](docs/beta-releases.md)).
+Packaged installs check GitHub Releases on launch and every 4 hours (sending only the app version) and show an **Update to x.y.z** button when a newer build is available. Check manually via **wjdwisper → Check for Updates** (macOS) or **Help → Check for Updates** (Windows/Linux), or turn off automatic checks in **Settings → App → General → Updates**. Opt into prereleases with **Get beta updates** in the same section (see [Beta releases](docs/beta-releases.md)).
 
 - **Windows:** Apply the in-app update or follow the setup prompt.
 - **macOS:** Verified updates install and restart automatically (or open the verified DMG if self-replacement isn't possible).
 - **Linux:** Install the new package using the same command as initial installation.
 - **From source:** Run `git pull --ff-only && uv sync --locked` (add `--extra gpu` if using CUDA wheels).
 
-When an upgrade replaces the app while it's running, OpenWhisper offers **Restart now** once nothing is recording or transcribing.
+When an upgrade replaces the app while it's running, wjdwisper offers **Restart now** once nothing is recording or transcribing.
 
 ## Get started
 
@@ -167,7 +167,7 @@ Customize shortcuts and switch between **Toggle** and **Push and hold** in **Set
 
 ### Omarchy / Hyprland
 
-OpenWhisper adapts to Omarchy 3 and 4 with a compact layout, desktop colors (**Settings → App → Appearance → Theme → Omarchy desktop**), and desktop shortcuts/auto-paste on Hyprland 0.55+. An optional [Omarchy 4 bar widget](integrations/omarchy) adds recording controls, status, and live text.
+wjdwisper adapts to Omarchy 3 and 4 with a compact layout, desktop colors (**Settings → App → Appearance → Theme → Omarchy desktop**), and desktop shortcuts/auto-paste on Hyprland 0.55+. An optional [Omarchy 4 bar widget](integrations/omarchy) adds recording controls, status, and live text.
 
 ## Speech models
 
@@ -182,7 +182,7 @@ OpenWhisper adapts to Omarchy 3 and 4 with a compact layout, desktop colors (**S
 | Nemotron Streaming | 3.5 ASR Streaming 0.6B | Windows x64 and Linux x86_64 CPU / NVIDIA GPU; Apple Silicon CPU / Apple GPU (Metal); Intel Mac CPU | Dictation with preview, uploads, meetings with native preview |
 | Moonshine | Streaming Small / Medium, English | Windows x64 CPU; Apple Silicon CPU, macOS 15+ | Dictation, uploads, meetings with native preview |
 | [Cloud API](docs/speech-models.md#api-transcription-servers) | Gemini Transcribe 1, Gemini 4, OpenAI GPT-Transcribe & GPT-6.3 Astra, Groq Whisper Large v3 / Turbo, AssemblyAI Dictation, Cohere Transcribe 2 / Nano | Google Gemini, OpenAI, Groq, AssemblyAI, Cohere (API key), or your own OpenAI-compatible server (Speaches, LocalAI, vLLM, whisper.cpp, custom) | Dictation, uploads |
-| Remote computer | Whichever engine the paired computer has selected | Another computer running OpenWhisper on your network | Dictation with that engine's preview, uploads, meetings with a supported host model |
+| Remote computer | Whichever engine the paired computer has selected | Another computer running wjdwisper on your network | Dictation with that engine's preview, uploads, meetings with a supported host model |
 
 - **Models & engines:** Install models and required runtimes in **Settings → Models & storage → Models & engines** (switch between **By Model** and **By Engine**; each entry shows size, publisher, license, and verification).
 - **Languages & style:** Choose a supported language or **Auto** (transcribes only; does not translate). Cohere Transcribe defaults to **Clean** (removes filler words) and offers **Verbatim**.
@@ -192,7 +192,7 @@ See [speech model details](docs/speech-models.md) for language coverage, platfor
 
 ### Remote engine
 
-Share one computer's OpenWhisper engine (for example, a desktop with a GPU) with your other computers for dictation, uploads, or meetings:
+Share one computer's wjdwisper engine (for example, a desktop with a GPU) with your other computers for dictation, uploads, or meetings:
 
 1. **On the host:** Open **Settings → Dictation → Remote engine**, choose **Share this computer**, and turn on **Share this computer's engine** (allow through Windows Firewall if prompted).
 2. **On the client:** Open the same page, choose **Use another computer**, find the host on your network or tailnet, and click **Connect**. Verify the six-digit code on both screens, then click **Allow** on the host. (Or pair directly from Quick Record by selecting **Remote computer**.)
@@ -261,10 +261,10 @@ Windows installers are not signed yet. We are applying for free code signing pro
 - **Builds:** Every release is built from this repository's source by the [Build installers](.github/workflows/build-installers.yml) GitHub Actions workflow. Only those builds are signed.
 - **Committers and reviewers:** [Knuckles92](https://github.com/Knuckles92). Changes from other contributors arrive as pull requests and are reviewed before merging.
 - **Approvers:** [Knuckles92](https://github.com/Knuckles92) approves each release for signing.
-- **Privacy policy:** OpenWhisper has no telemetry. The only connection it makes without being asked is the update check, which you can turn off. [Network and privacy](docs/network-and-privacy.md) lists every connection the app can make.
+- **Privacy policy:** wjdwisper has no telemetry. The only connection it makes without being asked is the update check, which you can turn off. [Network and privacy](docs/network-and-privacy.md) lists every connection the app can make.
 
 ## Contributing and license
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, validation, pull requests, and adding a provider or engine. Release history lives in [CHANGELOG.md](CHANGELOG.md). Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md). Participation follows the [code of conduct](CODE_OF_CONDUCT.md).
 
-OpenWhisper builds on OpenAI Whisper, faster-whisper, NVIDIA NeMo-Speech.cpp, transcribe.cpp, Qwen3-ASR, Cohere Transcribe, and Moonshine, with converted Whisper weights from Systran and Mobius Labs. The app source is [MIT licensed](LICENSE); model weights and dependencies retain their own licenses. See [Third-party notices](THIRD_PARTY_NOTICES.md).
+wjdwisper builds on OpenAI Whisper, faster-whisper, NVIDIA NeMo-Speech.cpp, transcribe.cpp, Qwen3-ASR, Cohere Transcribe, and Moonshine, with converted Whisper weights from Systran and Mobius Labs. The app source is [MIT licensed](LICENSE); model weights and dependencies retain their own licenses. See [Third-party notices](THIRD_PARTY_NOTICES.md).

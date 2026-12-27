@@ -16,7 +16,7 @@ Parakeet covers [25 European languages](https://huggingface.co/nvidia/parakeet-t
 
 ## Hardware and comparison method
 
-The primary test ran through SSH on Jed's native Omarchy Linux system: Intel i5-9300H, four cores and eight threads, approximately 8 GB RAM, GTX 1050 Ti with 4 GB VRAM, NVIDIA driver 580.178.04 and Linux 7.1.9. Its normal desktop and OpenWhisper instance remained open. The benchmark used independent settings and workers.
+The primary test ran through SSH on Jed's native Omarchy Linux system: Intel i5-9300H, four cores and eight threads, approximately 8 GB RAM, GTX 1050 Ti with 4 GB VRAM, NVIDIA driver 580.178.04 and Linux 7.1.9. Its normal desktop and wjdwisper instance remained open. The benchmark used independent settings and workers.
 
 The supplementary system ran Ubuntu under WSL2 on a Ryzen 7 9800X3D with an RTX 2060, 6 GB VRAM and driver 610.74. WSL results remain separate from native Linux results. Both hosts used the same source snapshot, audio hashes, Parakeet Q8 weights and Whisper turbo weights. Both used faster-whisper 1.2.1, CTranslate2 4.8.1 and NumPy 2.5.2. Python was 3.12.14 on Jed and 3.12.3 under WSL.
 

@@ -37,7 +37,7 @@ Measured October 6, 2026 from the development machine, three verification judgme
 
 ## OpenAI Decisions
 
-`services/openai_decisions.py` translates OpenWhisper's internal System One question contract onto OpenAI's `POST /v1/decisions` endpoint (`gpt-6-luna`) and maps answers back into the exact shapes validated by `services.typesafe.validate_answers`:
+`services/openai_decisions.py` translates wjdwisper's internal System One question contract onto OpenAI's `POST /v1/decisions` endpoint (`gpt-6-luna`) and maps answers back into the exact shapes validated by `services.typesafe.validate_answers`:
 
 - `state` → `input`: strings are sent directly; JSON objects and arrays of objects are sent as `input_json` content parts in a user message; other JSON values are serialized to text.
 - `noul` → `predicate` (any optional `criteria` map is folded into `instructions`); `probability` maps back to `noul`.

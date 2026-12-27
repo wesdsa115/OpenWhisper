@@ -1,11 +1,11 @@
 # OpenCode v2 meeting harness
 
-OpenWhisper embeds the OpenCode SDK in a supervised Bun sidecar. Pi remains the default.
+wjdwisper embeds the OpenCode SDK in a supervised Bun sidecar. Pi remains the default.
 Select **OpenCode v2** as the agent core in Models → Meeting after installing its separate
 Downloads component.
 Payloads are built for Windows x64, Linux x86_64, and Linux aarch64 (glibc), the platforms
 where Bun and every native SDK dependency ship prebuilt; macOS is not offered, as with Pi.
-Provider, model, credentials, and cloud consent come from the existing OpenWhisper settings.
+Provider, model, credentials, and cloud consent come from the existing wjdwisper settings.
 
 The SDK is embedded, as Pi's SDK is embedded in its Node sidecar. No globally installed CLI,
 external OpenCode server, or OpenCode login is involved. The V2 SDK uses an in-memory HTTP
@@ -47,7 +47,7 @@ Native transports retain their own message and reasoning serialization.
 ## Versions and upgrades
 
 The current tested pair is SDK **2.0.18** (the stable `latest` release on npm) and Bun **1.3.14**.
-Exact pins are an OpenWhisper release/testing policy; neither SDK requires applications to freeze
+Exact pins are an wjdwisper release/testing policy; neither SDK requires applications to freeze
 versions permanently. Upstream publishes 2.0.x patches often; move only after the checks below pass.
 
 Update both SDK package declarations and bun.lock, src/versions.ts, and
@@ -104,7 +104,7 @@ invented meeting text and never reads recorded meetings. Release only after revi
 2. Create the release under the component tag, not an app version, and keep it off "Latest",
    which the app updater reads:
 
-       gh release create component-opencode-2.0.18-1 --repo Knuckles92/OpenWhisper --latest=false --title "OpenCode meeting agent component 2.0.18-1" --notes "OpenCode SDK 2.0.18 with Bun 1.3.14 for OpenWhisper's meeting agent."
+       gh release create component-opencode-2.0.18-1 --repo Knuckles92/OpenWhisper --latest=false --title "OpenCode meeting agent component 2.0.18-1" --notes "OpenCode SDK 2.0.18 with Bun 1.3.14 for wjdwisper's meeting agent."
        gh release upload component-opencode-2.0.18-1 --repo Knuckles92/OpenWhisper dist/components/meeting-agent-opencode-*.zip
 
 3. Download each asset back and compare its SHA-256 with the .catalog.json beside the build.

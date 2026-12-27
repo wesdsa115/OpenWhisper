@@ -1,26 +1,26 @@
 # macOS installer auto-paste
 
-Auto-paste sends Cmd+V from the running OpenWhisper process. It requires
+Auto-paste sends Cmd+V from the running wjdwisper process. It requires
 Accessibility permission for that installed copy. Microphone, Input Monitoring,
 and Screen & System Audio Recording are separate permissions; granting them
 does not authorize auto-paste.
 
 ## User recovery
 
-1. Check that automatic paste is on in OpenWhisper. Choose **Enable Accessibility**
+1. Check that automatic paste is on in wjdwisper. Choose **Enable Accessibility**
    in Guided setup or **Settings → Home → Set up auto-paste…**. The signing
    notice also offers setup when automatic paste is on and access is missing.
-2. Open Accessibility Settings and turn on OpenWhisper. Check the app path shown
+2. Open Accessibility Settings and turn on wjdwisper. Check the app path shown
    in setup if multiple copies are installed.
-3. Return to OpenWhisper. Setup checks the running process every second and
+3. Return to wjdwisper. Setup checks the running process every second and
    reports when access is enabled.
-4. An enabled switch can belong to an older build. If OpenWhisper still
+4. An enabled switch can belong to an older build. If wjdwisper still
    reports no access, expand
    **Already enabled or missing from the list?** and choose
    **Repair old Accessibility entry…**. This resets only Accessibility for
-   OpenWhisper’s bundle identifier, which can cover multiple installations.
+   wjdwisper’s bundle identifier, which can cover multiple installations.
    If repair fails, follow the manual removal steps in setup.
-5. Turn on OpenWhisper in **System Settings → Privacy & Security → Accessibility**.
+5. Turn on wjdwisper in **System Settings → Privacy & Security → Accessibility**.
    If the row disappeared, click **+**, authenticate if asked, select the app
    shown in setup (usually `/Applications/OpenWhisper.app`) and click **Open**.
    Check that the switch is on.
@@ -34,7 +34,7 @@ does not authorize auto-paste.
    setup test box confirms dictation. The box can fill itself even when
    macOS blocks automatic paste into other apps.
 
-![OpenWhisper shows the running app path and how to add it after repair](screenshots/macos-repair-after.png)
+![wjdwisper shows the running app path and how to add it after repair](screenshots/macos-repair-after.png)
 
 Opening Settings never resets permissions. Repair is explicit, unavailable
 while access is working, and runs at most once successfully per setup window.
@@ -60,7 +60,7 @@ device and mute switch too. Test again before moving on.
 
 The installed copy inspected on November 15, 2026 was ad-hoc signed, with no Team
 Identifier and a designated requirement consisting of a specific code hash.
-Its Accessibility switch was off and OpenWhisper reported no access. This
+Its Accessibility switch was off and wjdwisper reported no access. This
 confirms the immediate permission problem; it does not establish why the switch
 became off.
 

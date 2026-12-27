@@ -1,6 +1,6 @@
 # Linux system audio for Meeting Mode
 
-OpenWhisper can capture the **default output mix** on Linux through PulseAudio
+wjdwisper can capture the **default output mix** on Linux through PulseAudio
 monitor sources. That covers:
 
 - native PulseAudio
@@ -14,10 +14,10 @@ run the same diagnostics and remediation dialog.
 ALSA-only desktops are supported by installing a Pulse-compatible session, not
 by a separate ALSA loopback backend.
 
-Detection is SoundCard-first. OpenWhisper accepts only a positively identified
+Detection is SoundCard-first. wjdwisper accepts only a positively identified
 loopback that SoundCard exposes as `<default-sink-id>.monitor` or explicitly
 keys to the default sink. Most desktops need nothing else. If a server uses a
-nonstandard monitor name, OpenWhisper optionally uses `pactl` to prove the exact
+nonstandard monitor name, wjdwisper optionally uses `pactl` to prove the exact
 `Monitor of` association; it never guesses from a fuzzy name or accepts another
 sink's monitor.
 
@@ -31,9 +31,9 @@ consulted only to explain a server that did not answer.
 - **Output unplugged or switched.** The monitor recording is pinned to the
   output it started on. When that output disappears, PulseAudio would
   otherwise move the recording to the default *microphone*; pinned, it stops,
-  and OpenWhisper reopens the new default output's monitor within a few
+  and wjdwisper reopens the new default output's monitor within a few
   seconds.
-- **Audio server restarted mid-meeting.** OpenWhisper reconnects on the next
+- **Audio server restarted mid-meeting.** wjdwisper reconnects on the next
   capture retry, and **Retry detection** works without restarting the app.
 - **Idle output.** An output with nothing playing can take about two seconds
   to deliver its first audio; capture start allows for that.
@@ -191,7 +191,7 @@ systemctl --user is-active pipewire pipewire-pulse wireplumber
 5. If the stack is native PulseAudio, restart or inspect Pulse only — do not
    enable PipeWire just because a sink was missing.
 
-6. Retry detection in OpenWhisper. Sign out/in only if a service restart was
+6. Retry detection in wjdwisper. Sign out/in only if a service restart was
    required for the monitor to appear.
 
 ### `unsupported_architecture`
@@ -224,7 +224,7 @@ during the run to confirm the monitor carries what you hear.
 
 ## Notes
 
-- OpenWhisper never runs package or service commands for you.
+- wjdwisper never runs package or service commands for you.
 - A microphone-only choice applies only to the current meeting and is not
   persisted.
 - Public “supported on Linux” marketing stays off until the hardware release

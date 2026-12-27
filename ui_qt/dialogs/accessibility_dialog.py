@@ -73,7 +73,7 @@ class AccessibilityDialog(QDialog):
             "You can still record and paste copied text with ⌘V."
         )
         self.bundle = accessibility_app_bundle()
-        name = self.bundle.stem if self.bundle else "OpenWhisper"
+        name = self.bundle.stem if self.bundle else "wjdwisper"
         if self.bundle:
             instructions = (
                 f"1. Open Accessibility Settings below.\n"

@@ -1,6 +1,6 @@
-# OpenWhisper Meeting Mode — Pi Sidecar
+# wjdwisper Meeting Mode — Pi Sidecar
 
-TypeScript glue between OpenWhisper's Meeting Mode and the
+TypeScript glue between wjdwisper's Meeting Mode and the
 [Pi coding agent SDK](https://pi.dev) (`@earendil-works/pi-coding-agent`).
 It runs the selected text provider through Pi's agentic loop while holding
 **meeting-state-only authority**: the session gets five custom tools
@@ -26,7 +26,7 @@ a single `dist/bundle.cjs` (esbuild, `platform: node`, `format: cjs`, nothing
 external). The installed Pi SDK version is baked in and reported in the
 `hello` handshake.
 
-## How OpenWhisper launches it
+## How wjdwisper launches it
 
 The sidecar ships as the downloadable `MEETING_AGENT` component: a portable
 win-x64 Node runtime plus the bundle. Download URLs and SHA-256 pins live in

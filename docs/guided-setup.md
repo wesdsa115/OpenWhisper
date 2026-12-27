@@ -65,7 +65,7 @@ status), and `UIController.offer_guided_setup` / `open_guided_setup`.
   platform's paste caveats (Hyprland, macOS Accessibility).
 - **Ready:** the shortcut as a keycap, a try-it box, and a line on where
   the text will land given the output choices. The window is marked as
-  OpenWhisper's own (`openwhisperHotkeyWindow`), so the in-app shortcut
+  wjdwisper's own (`openwhisperHotkeyWindow`), so the in-app shortcut
   fallback works there on macOS and Linux.
   - What is still missing is listed above the box: a speech model that is
     not downloaded ("Download", with the same in-place progress; the page

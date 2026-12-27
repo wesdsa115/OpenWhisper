@@ -1,4 +1,4 @@
-# OpenWhisper MCP Tool, Event & Permission Reference
+# wjdwisper MCP Tool, Event & Permission Reference
 
 All tools run over the authenticated Streamable HTTP endpoint (default
 `http://127.0.0.1:8767/mcp`, or the host's Tailscale URL). Check

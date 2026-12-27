@@ -39,7 +39,7 @@ class MeetingSystemAudioPermissionDialog(QDialog):
         self.setObjectName("meetingSystemAudioDialog")
         self.result_action = self.RESULT_CANCEL
 
-        self.setWindowTitle("Allow OpenWhisper to record system audio")
+        self.setWindowTitle("Allow wjdwisper to record system audio")
         self.setAccessibleName("Allow system-audio recording")
         self.setAccessibleDescription(
             "macOS Screen Recording permission is needed to capture other speakers. "

@@ -60,7 +60,7 @@ class DesktopHeader(QFrame):
         layout = QHBoxLayout(self)
         layout.setContentsMargins(12, 4, 12, 4)
         layout.setSpacing(10)
-        self.title_label = QLabel("OpenWhisper")
+        self.title_label = QLabel("wjdwisper")
         self.title_label.setObjectName("desktopBrand")
         layout.addWidget(self.title_label)
         self.badge = QLabel("OMARCHY")

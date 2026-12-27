@@ -1,7 +1,7 @@
-# Connect an agent to OpenWhisper
+# Connect an agent to wjdwisper
 
 For live meeting notes, open **Meeting Mode** and click **Copy agent prompt** (available
-before or during a meeting). If MCP isn't enabled yet, OpenWhisper enables MCP with the
+before or during a meeting). If MCP isn't enabled yet, wjdwisper enables MCP with the
 meeting permissions and copies the setup + meeting prompt; once MCP is running, clicking
 **Copy agent prompt** copies a short, customizable monitoring prompt directly. To avoid
 running a second built-in notes agent alongside your MCP agent, set **Settings → Meeting
@@ -9,7 +9,7 @@ Mode → Intelligence** to **Off (Pulses & MCP)** (live highlight pulses still r
 
 Open **Advanced Settings → Automate → API & MCP**
 and turn on **Enable MCP**. When the status changes to **Running**, copy the setup
-prompt into your agent, or choose a manual setup option. OpenWhisper includes the
+prompt into your agent, or choose a manual setup option. wjdwisper includes the
 MCP server; users of the installed desktop app
 do not need to install Python or start another process.
 
@@ -18,11 +18,11 @@ The page follows the app's light, dark, system, or Omarchy theme and offers:
 
 - **This computer / Another computer**, choosing where the assistant runs.
 - **Advanced connection → Server URL**, normally `http://127.0.0.1:8767/mcp` for
-  this computer, or the OpenWhisper host's Tailscale address when remote access
+  this computer, or the wjdwisper host's Tailscale address when remote access
   is enabled.
 - **Access token**, hidden on screen with a separate copy button.
 - **Setup prompt**, which tells the agent how to register the server, load
-  OpenWhisper's bundled Agent Skill, and verify it. Copy it directly or expand
+  wjdwisper's bundled Agent Skill, and verify it. Copy it directly or expand
   its preview. **Copy skill prompt** copies a one-paste prompt focused on
   installing both the MCP server and the `openwhisper` skill package.
 - **Claude Code**, with a command ready to paste into a terminal.
@@ -56,7 +56,7 @@ host such as `jed` into an agent on your Windows computer will not reach `jed`.
 The same-computer prompt identifies its originating computer and tells the agent
 to request remote setup instead of enabling an unrelated local instance.
 
-On the computer running OpenWhisper, turn MCP off, expand **Advanced connection**,
+On the computer running wjdwisper, turn MCP off, expand **Advanced connection**,
 enable **Allow agents over Tailscale**, then turn MCP on again. Choose
 **Another computer** in Settings → API & MCP to copy its remote URL, prompt, or manual
 configuration. Both computers must be connected to the same Tailscale network. Host mode displays
@@ -64,14 +64,14 @@ the Tailscale URL and its copy-prompt button uses that URL when enabled.
 
 For example, a host with Tailscale address `100.82.22.3` offers
 `http://100.82.22.3:8767/mcp`. Use the access token from **that host's** Settings
-→ MCP. OpenWhisper must stay running on the host; it does not need to run on the
+→ MCP. wjdwisper must stay running on the host; it does not need to run on the
 agent's computer. Localhost remains available for agents on the host itself.
 
 Remote access is off by default. When enabled, MCP binds only to localhost and
 the computer's current Tailscale IPv4 address. Requests require the same bearer
 token, accept only configured host names, reject browser origins, and accept
 only local or Tailscale peer addresses. Tailscale encrypts the connection between
-computers. OpenWhisper does not bind to the LAN or all network interfaces. If
+computers. wjdwisper does not bind to the LAN or all network interfaces. If
 Tailscale is disconnected or its address changes, reconnect it and restart MCP
 before copying a new remote URL. An SSH tunnel is an alternative for the local
 listener; substituting a LAN address alone will not make it reachable.
@@ -79,14 +79,14 @@ listener; substituting a LAN address alone will not make it reachable.
 ## Access token and lifecycle
 
 The token is generated once and saved in the operating system credential store
-under service `OpenWhisper`, account `OPENWHISPER_MCP_TOKEN`. It is separate from
+under service `wjdwisper`, account `OPENWHISPER_MCP_TOKEN`. It is separate from
 the headless History API token and never enters the settings JSON. If no store
 is found, or it is locked, the page says so and **Retry** checks again.
 Copying the token puts it on the system clipboard. Manual client configuration
 may store it in that client's config file; share it only with trusted agents.
 
 MCP is off by default. Once enabled, it starts with the desktop app. Closing
-Settings leaves it running; quitting OpenWhisper stops it. Turning it off rejects
+Settings leaves it running; quitting wjdwisper stops it. Turning it off rejects
 new requests immediately while requests already in progress finish. To change
 the port, turn MCP off, expand **Advanced connection**, edit **Local port**, then
 enable it and update your agent's URL. A port conflict appears as an error instead
@@ -123,7 +123,7 @@ context. See [Corrections and deadlines](agent-api.md#corrections-and-deadlines)
 | `get_record_annotation`, `list_annotations`, `list_tags` | Read saved agent summaries, notes, tags, and `external_refs` on transcriptions, meetings, and walkthroughs |
 | `set_record_annotation`, `delete_record_annotation` | Attach, merge, or clear agent summaries, notes, tags, and `external_refs` on local records without changing transcript text; needs **Attach agent notes & tags** |
 | `organize_records` | Batch-retitle and/or annotate up to 25 local records in one call (supports `dry_run=true`) |
-| `get_live_state` | Whether OpenWhisper is recording, in a meeting, or in a walkthrough, plus live permissions |
+| `get_live_state` | Whether wjdwisper is recording, in a meeting, or in a walkthrough, plus live permissions |
 | `list_actions`, `list_profiles`, `list_transforms` | Your saved [actions](automation.md#actions), cleanup profiles, and text transforms |
 | `recent_events` | Recent [live events](automation.md#events), with a gap flag; needs **Follow live events** |
 | `run_action`, `run_transform` | Run a saved action or text transform on text; needs **Run actions** |
@@ -153,9 +153,9 @@ client can opt into remote records already saved in this database.
 
 ## Bundled Agent Skill (SEP-2640 & Installable Package)
 
-OpenWhisper ships an [Agent Skills](https://agentskills.io)-compatible skill
+wjdwisper ships an [Agent Skills](https://agentskills.io)-compatible skill
 package (`skills/openwhisper/`) directly with the desktop app and serves it
-over MCP so assistants know how OpenWhisper works, how to organize and annotate
+over MCP so assistants know how wjdwisper works, how to organize and annotate
 history, and how to use every tool safely:
 
 - **MCP Skills extension (SEP-2640)**: `initialize` and `server/discover`
@@ -186,7 +186,7 @@ In the desktop UI, annotated records show a subtle **✦ Note** pill and an
 Unannotated records remain visually unchanged. Agents that maintain their own
 external database (such as Obsidian, Notion, or a local knowledge store) can
 store lightweight `{system, id, label?, url?}` pointers in `external_refs`
-keyed to OpenWhisper's immutable record IDs.
+keyed to wjdwisper's immutable record IDs.
 
 ## Query paired clients directly
 
@@ -299,7 +299,7 @@ retrieve original evidence, and cite record/segment IDs and timestamps.
 
 ## Development
 
-Run `uv sync --locked`, then launch OpenWhisper normally and use Settings.
+Run `uv sync --locked`, then launch wjdwisper normally and use Settings.
 The MCP SDK and HTTP client are bundled with native builds.
 The independent `uv run --locked python main.py --api` entry point continues
 to serve only the History API on its own port; it does not enable MCP.

@@ -3296,7 +3296,7 @@ class UIController(QObject):
         """
         self._code_change_timer.stop()
         box = QMessageBox(self.main_window)
-        box.setWindowTitle("Restart OpenWhisper")
+        box.setWindowTitle("Restart wjdwisper")
         if failure:
             box.setIcon(QMessageBox.Icon.Warning)
             box.setText(

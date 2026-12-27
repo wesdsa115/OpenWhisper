@@ -1,6 +1,6 @@
 # History API for agents
 
-OpenWhisper's opt-in local HTTP API lets scripts and agent clients search saved
+wjdwisper's opt-in local HTTP API lets scripts and agent clients search saved
 dictations and meetings, then retrieve the source text and meeting insights.
 The desktop app also provides an opt-in [MCP server](mcp.md) in Settings → API & MCP,
 and, on the same listener, a [live API](automation.md#live-api) with events,
@@ -14,7 +14,7 @@ also works with the desktop app closed. Normal desktop startup leaves it off.
 
 ## Start from source
 
-Use the same virtual environment as OpenWhisper. Open the desktop app at least
+Use the same virtual environment as wjdwisper. Open the desktop app at least
 once so it creates or migrates its database. Generate a random bearer token and
 start the server:
 
@@ -89,7 +89,7 @@ substring, with SQLite's ASCII case-insensitive matching. Characters such as
 `%`, `_`, and quotes are literal; there is no query language, stemming, semantic
 ranking, or cloud call. Non-ASCII case folding is not supported in this version.
 
-OpenWhisper builds local search indexes when it opens the database. The first
+wjdwisper builds local search indexes when it opens the database. The first
 open of a large archive may take longer and use additional disk space. If
 SQLite supports FTS5 trigrams, the app can narrow the candidate set for
 selective searches of three or more characters. The API still checks each

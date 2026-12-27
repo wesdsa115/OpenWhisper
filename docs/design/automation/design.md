@@ -1,7 +1,7 @@
 # Actions, live API, events and hooks: design and work split
 
 Status: foundation (2026-10-10), revision 1. This is the shared contract for
-the parallel work streams that make OpenWhisper programmable: actions bound
+the parallel work streams that make wjdwisper programmable: actions bound
 to hotkeys or spoken names, a live local API with an event stream, webhooks,
 programs and text filters, MCP tools and MCP Events, a Claude Code channel,
 an agent hotkey, and spoken routing with Jev. Every stream reads this first.
@@ -15,7 +15,7 @@ their final report instead of editing them.
 
 One idea, an **action**: "take what I said and do X". A hotkey, a spoken
 name, the local API or an MCP tool starts one. Everything that happens in
-OpenWhisper is also published as an **event**, and outside programs can
+wjdwisper is also published as an **event**, and outside programs can
 watch events, trigger actions and recordings, and change dictated text.
 Nothing is a plugin loaded into the app: extensions are separate programs
 talking to a local API.
@@ -89,7 +89,7 @@ talking to a local API.
      (Scratchpad by default). Optional: include the selected text and the
      app name as context, a working folder, a model for ask mode.
    - `channel`: send the text into the Claude Code session(s) running the
-     OpenWhisper channel. With no listener connected, copy the text and say
+     wjdwisper channel. With no listener connected, copy the text and say
      how to start one.
    - `webhook`: POST a signed JSON payload; optional output from the reply.
    - `program`: run a program with the text on stdin; optional output.
@@ -698,11 +698,11 @@ Deviations the streams made, and why; the code is the reference.
   folder view's top-level browser), so the app starts with Explorer's
   environment and ShellExecute treats the handler as it always does
   (rundll32 and DDE handlers, unquoted program paths, the elevation prompt).
-  OpenWhisper passes its right to bring a window forward to Explorer.
+  wjdwisper passes its right to bring a window forward to Explorer.
   Explorer is asked from a short-lived thread with COM and given 30 s; if it
   doesn't answer, the link is reported as not opened ("Windows didn't
   answer. Try again.") and nothing else opens it. Only without Explorer's
-  desktop, or without pywin32, does the link open from OpenWhisper
+  desktop, or without pywin32, does the link open from wjdwisper
   (`os.startfile`). Explorer reports no errors back, so the association
   lookup still names a missing app first, and "Opened" means Windows took
   the link (a failing handler, a declined UAC prompt, or a web link with no

@@ -2,7 +2,7 @@
 
 This experiment checks whether microphone conditioning helps **transcription**, and how much processing time/delay it adds. It runs outside the application: no microphone, API calls, model downloads or live settings changes. Generated recordings and full reports stay in `.tmp/`.
 
-The proposal is [OpenWhisper #45](https://github.com/Knuckles92/OpenWhisper/issues/45). The inspected [AudioForge revision](https://github.com/FueledByRedBull/audio-forge/tree/b5598ae4dc794e4e60ffbda10a620ead8f36d488) has a Rust DSP engine, a Python 3.13/PySide6 interface, and RNNoise implemented with `nnnoiseless`. OpenWhisper uses Python 3.12 and records mono PCM at 44.1 kHz. Reusing Python UI widgets alone will not provide the DSP or solve sample-rate conversion.
+The proposal is [wjdwisper #45](https://github.com/Knuckles92/OpenWhisper/issues/45). The inspected [AudioForge revision](https://github.com/FueledByRedBull/audio-forge/tree/b5598ae4dc794e4e60ffbda10a620ead8f36d488) has a Rust DSP engine, a Python 3.13/PySide6 interface, and RNNoise implemented with `nnnoiseless`. wjdwisper uses Python 3.12 and records mono PCM at 44.1 kHz. Reusing Python UI widgets alone will not provide the DSP or solve sample-rate conversion.
 
 ## Prepare paired recordings
 
@@ -45,7 +45,7 @@ The experimental controls are **not** AudioForge implementations or proposed pro
 
 ## Evaluate AudioForge itself
 
-Build the pinned checkout following its [source instructions](https://github.com/FueledByRedBull/audio-forge/tree/b5598ae4dc794e4e60ffbda10a620ead8f36d488#quick-start-from-source), including trusted native runtime assets. Then use its Python interpreter for rendering while OpenWhisper's interpreter runs ASR:
+Build the pinned checkout following its [source instructions](https://github.com/FueledByRedBull/audio-forge/tree/b5598ae4dc794e4e60ffbda10a620ead8f36d488#quick-start-from-source), including trusted native runtime assets. Then use its Python interpreter for rendering while wjdwisper's interpreter runs ASR:
 
 ```powershell
 .venv/Scripts/python.exe -m benchmarks.audio_dsp.run .tmp/dsp45/corpus/manifest.json --output .tmp/dsp45/audioforge --profiles raw,audioforge_rnnoise,audioforge_full --audioforge-python D:/audio-forge/.venv/Scripts/python.exe --audioforge-root D:/audio-forge --models base --device cpu

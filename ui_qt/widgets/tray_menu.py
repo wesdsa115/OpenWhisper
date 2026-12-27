@@ -57,7 +57,7 @@ class LauncherMenu(QMenu):
         logo.setPixmap(app_icon().pixmap(QSize(28, 28), self.devicePixelRatioF()))
         header.addWidget(logo)
         header.addSpacing(10)
-        title = QLabel("OpenWhisper")
+        title = QLabel("wjdwisper")
         title.setObjectName("trayTitle")
         header.addWidget(title)
         header.addStretch()

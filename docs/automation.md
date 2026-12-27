@@ -1,9 +1,9 @@
 # Actions, live events and hooks
 
-OpenWhisper can do more with your words than paste them. An **action** takes
+wjdwisper can do more with your words than paste them. An **action** takes
 what you said and sends it somewhere: a new Claude or ChatGPT chat, your
 coding agent, a running Claude Code session, a web address, a program, or
-just your clipboard. Outside programs can follow what OpenWhisper does as
+just your clipboard. Outside programs can follow what wjdwisper does as
 **live events**, start actions and recordings, and change dictated text
 before it's pasted.
 
@@ -23,7 +23,7 @@ you enable can send events to cloud services.
 ## Actions
 
 Open **Settings → Automate → Actions**. Add an action from a preset, give it a
-shortcut, and press the shortcut anywhere: OpenWhisper records like the record
+shortcut, and press the shortcut anywhere: wjdwisper records like the record
 hotkey (press to start, press again to stop), then hands the words to the
 action instead of pasting them. Press the shortcut again while it is
 recording to stop.
@@ -32,7 +32,7 @@ recording to stop.
 | --- | --- |
 | Open a link | Opens a link with your words in it. Presets: **Ask Claude** (`claude://claude.ai/new?q={text}`, the Claude desktop app), **ChatGPT app** (`codex://new?prompt={text}`), **ChatGPT on the web** (`https://chatgpt.com/?q={text}`, not documented by OpenAI, so it may stop working). `{text}` is replaced by your words, percent-encoded. These apps only fill in the message; you press send. |
 | Agent | Hands your words to Claude Code, Codex or OpenCode installed on this computer. **Open a session** starts a visible session with your words: the agent's app fills them in for you to send, while a terminal session starts working on them right away. **Quick answer** asks the agent with no tools or files and shows the answer, in the Scratchpad by default. |
-| Tell my Claude Code session | Sends your words into a running Claude Code session that has the [OpenWhisper channel](#claude-code-channel). |
+| Tell my Claude Code session | Sends your words into a running Claude Code session that has the [wjdwisper channel](#claude-code-channel). |
 | Webhook | POSTs your words to a web address, signed (see [Verifying signatures](#verifying-signatures)). The reply's `"text"`, if any, can go to an output. |
 | Run a program | Runs a program with your words on its standard input. Its output can go to an output. |
 | Copy only | Copies your words without pasting. |
@@ -73,7 +73,7 @@ installed agent in one place. **Try it** runs an action with sample words
 without saving anything to History.
 
 For sessions, **Create a new folder automatically** gives each request an
-empty, persistent folder under `~/OpenWhisper Agent Tasks`. OpenWhisper
+empty, persistent folder under `~/OpenWhisper Agent Tasks`. wjdwisper
 creates it and passes it to the agent; your files remain there for later
 turns. Turning the option off restores your chosen working folder, or the
 agent's default if none was chosen. Quick answers don't create folders.
@@ -100,10 +100,10 @@ Reply `{"text": "…"}` to send an answer to the action's output.
 A program action gets the prepared words (UTF-8) on standard input and
 `OPENWHISPER_ACTION_ID`, `OPENWHISPER_ACTION_NAME` and `OPENWHISPER_JOB_ID` in
 its environment; whatever it prints is the answer. It runs without a shell or
-a window, with your environment minus the API keys OpenWhisper loaded from its
+a window, with your environment minus the API keys wjdwisper loaded from its
 own `.env`, and is stopped with everything it started after its time limit.
 Processes it starts keep running after it exits, but a second later
-OpenWhisper stops reading their output and writing to their input, so send
+wjdwisper stops reading their output and writing to their input, so send
 their output somewhere else.
 
 ## Route by voice
@@ -116,7 +116,7 @@ Turn on **Route by voice** on the Actions page, then either:
 - turn on **Also listen to normal dictations**: a dictation that *starts* with
   an action's name or one of its spoken names is routed too.
 
-OpenWhisper first checks in code whether the words start with an action's
+wjdwisper first checks in code whether the words start with an action's
 name (filler words like "hey" or "okay", a name heard as separate words
 like "chat gpt" or "to do", and common mishearings such as "cloud" for
 "Claude" are fine), then asks **Fast judgments** (TypeSafe's Jev
@@ -164,14 +164,14 @@ A program receives the event's JSON and a newline on standard input, with
 in its environment. It runs one event at a time (up to 20 more wait), without
 a shell or a window, and is stopped with everything it started after its time
 limit (30 s by default). Processes it starts keep running after it exits, but a second later
-OpenWhisper stops reading their output and writing to their input, so send
+wjdwisper stops reading their output and writing to their input, so send
 their output somewhere else.
 
 ### Text filters
 
 A text filter changes dictated words before they're pasted or sent to an
 action: either **before AI cleanup** (the speech engine's words) or **after**
-(the final text). It is a web address OpenWhisper POSTs to, or a program that
+(the final text). It is a web address wjdwisper POSTs to, or a program that
 gets the same JSON on standard input and answers on standard output.
 
 A filter registered over the API never sees words going to an Agent hotkey or
@@ -207,7 +207,7 @@ saved in History). Each filter has its own time limit (1.5 s by default, at
 most 5 s) and all the filters of a stage share 3 seconds; a filter that is
 slow, fails or answers badly keeps the words and publishes `filter.failed`.
 Filters apply to dictations and actions, never to Command Mode, transforms or
-file transcriptions. OpenWhisper starts a Program filter each time it
+file transcriptions. wjdwisper starts a Program filter each time it
 needs it. You don't need to keep a script running in the background.
 
 #### Start a paragraph after a pause
@@ -244,7 +244,7 @@ not create a break. Without timings the filter keeps the original text.
 To leave a blank line between recordings, add a **Program** text filter
 under **Settings → Automate → Hooks** and choose **After AI cleanup**.
 This works with AI cleanup off. The line breaks are part of the pasted
-text. OpenWhisper never presses Enter for this filter.
+text. wjdwisper never presses Enter for this filter.
 
 Choose one example below. Both run once per dictation and only add line
 breaks for the listed app IDs. Edit the list for your writing apps.
@@ -362,13 +362,13 @@ data: {"id":"evt_…","seq":42,"type":"transcription.completed","time":"2026-10-
 ```
 
 `seq` keeps counting up, across app restarts too. Reconnect with
-`Last-Event-ID` (or `?since=<seq>`; `since=0` for everything since OpenWhisper
+`Last-Event-ID` (or `?since=<seq>`; `since=0` for everything since wjdwisper
 started) to replay what you missed while the app still holds it (the last
 500 events). When you may have missed some of the types you asked for, the
 stream first sends an
 `events.gap` event (no `id:`) with `missed_from_seq` and a `reason`:
 `evicted` (the app no longer holds them; fetch [history](agent-api.md) to
-catch up) or `restarted` (your position is from before OpenWhisper restarted;
+catch up) or `restarted` (your position is from before wjdwisper restarted;
 everything since the restart follows). A `: ping` comment arrives every 15
 seconds. A client that reads too slowly gets an `events.gap` with reason
 `slow` and the stream ends; reconnect to resume.
@@ -407,7 +407,7 @@ file paths or audio.
 | `recording.canceled` | `job_id` (once, when a Cancel reaches the job) |
 | `transcription.preview` | `job_id`, `text`, `final` (live preview, at most four a second; not replayed; never sent after its recording's `recording.stopped` or `recording.canceled`) |
 | `transcription.completed` | `job_id`, `mode` (also `file`, one per file of a multi-file upload), `action_id`, `source`, `routed`, `text` (a walkthrough's words, with `[Screenshot N]` where each screenshot sits), `raw_text` (before AI cleanup, or null; always null for Command Mode and transforms, so the text you had selected never leaves), `language`, `app` (`id`, `name`, `category`) or null, `cleanup` (`provider`, `model`, `level`) or null, `audio_s` |
-| `transcription.failed` | `job_id`, `error` (`canceled`, `no_speech`, `refused` or `failed`), `message` (what OpenWhisper told you, for a refusal; otherwise null); a job canceled after its recording stopped (and a canceled upload or text run) ends with `canceled`, after `recording.canceled` |
+| `transcription.failed` | `job_id`, `error` (`canceled`, `no_speech`, `refused` or `failed`), `message` (what wjdwisper told you, for a refusal; otherwise null); a job canceled after its recording stopped (and a canceled upload or text run) ends with `canceled`, after `recording.canceled` |
 | `history.saved` | `job_id`, `record_id` (fetch it from the [History API](agent-api.md)), `kind` |
 | `action.ran` | `job_id`, `source`, `action_id`, `name`, `kind`, `ok`, `message`, `output` (where an answer went), and `text` for Send to my scripts; a run canceled too late to stop (or already finished) reports what really happened, with `output` `none` |
 | `channel.message` | `job_id`, `source`, `origin` (`dictated`, or `program` when a program sent or changed the words), `action_id`, `text`, `app` |
@@ -439,7 +439,7 @@ an action), never your running actions.
 [MCP Events draft](https://github.com/modelcontextprotocol/experimental-ext-triggers-events)
 the way ChatGPT uses it: an agent lists events with `events/list`, subscribes
 with `events/subscribe` (a webhook address and a `whsec_` secret it chooses)
-and unsubscribes with `events/unsubscribe`. OpenWhisper checks the address
+and unsubscribes with `events/unsubscribe`. wjdwisper checks the address
 with a signed challenge before sending anything, then posts each matching
 event signed with the agent's secret. Addresses must use https, or http on
 this computer only. An agent on another computer (over Tailscale) can't send
@@ -448,7 +448,7 @@ network. Its events stop while **Allow agents over Tailscale** is off, and a
 failed check or delivery tells it only that it failed (`challenge_failed`,
 `delivery_failed`), not why. Subscriptions expire unless the agent refreshes them, and
 **Clear** on the API & MCP page removes them all. Agents in the cloud can only
-subscribe if they can reach this computer, which OpenWhisper never sets up.
+subscribe if they can reach this computer, which wjdwisper never sets up.
 
 With MCP Events on, a connected agent chooses the web address its events go
 to, and that address receives what the events carry, including the words you
@@ -456,7 +456,7 @@ dictate. Turn it on only for agents you trust with your dictation.
 
 ## Claude Code channel
 
-A [channel](https://code.claude.com/docs/en/channels) lets OpenWhisper send
+A [channel](https://code.claude.com/docs/en/channels) lets wjdwisper send
 your words into a Claude Code session that is already running (research
 preview).
 
@@ -464,7 +464,7 @@ preview).
    **Run actions**.
 2. Copy the `.mcp.json` entry from **API & MCP → Claude Code channel** into
    the `.mcp.json` of the project you'll work in. It starts
-   `OpenWhisper --channel` and holds no token. Add it only to projects you
+   `wjdwisper --channel` and holds no token. Add it only to projects you
    start with the channel flag: a session that loads it without the flag
    counts as listening but drops your messages.
 3. In that project, run
@@ -479,7 +479,7 @@ preview).
    your own request. So do your own words when a program's text filter
    changed them, and dictations a program started.
 
-The channel reconnects by itself when OpenWhisper restarts. It needs a
+The channel reconnects by itself when wjdwisper restarts. It needs a
 claude.ai login or a Console API key, doesn't work with `claude -p`, and
 Team or Enterprise organisations must allow channels.
 
@@ -504,14 +504,14 @@ Team or Enterprise organisations must allow channels.
 - Actions and recordings a program starts never read the text near your
   cursor or the text you have selected; they only learn which app you're in.
 - Programs, terminals and agents start with your own environment, without
-  the API keys OpenWhisper loaded from its `.env` (however the file spells
+  the API keys wjdwisper loaded from its `.env` (however the file spells
   them, and even after you change or remove them there; a variable already
-  set to the file's value when OpenWhisper starts counts as loaded from it,
+  set to the file's value when wjdwisper starts counts as loaded from it,
   so only a value of your own is passed on) or the folders it adds to `PATH`
   for itself. On Windows, links open through Explorer, so their apps start
   as they would from a link you click. If Windows doesn't answer within 30
   seconds, the action says so and the link isn't opened.
-- On Windows, OpenWhisper can't tell whether a link's app started: Explorer
+- On Windows, wjdwisper can't tell whether a link's app started: Explorer
   reports no errors back. An action reports the link as opened once Windows
   has taken it, even if the app then fails or you decline its elevation
   prompt; only a link no app is registered for is reported as missing, and

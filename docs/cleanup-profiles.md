@@ -35,7 +35,7 @@ Right-click one of your own tiles in **Settings → Profiles** to duplicate or d
 In **Settings → Personalize → Profiles**, open a profile and add names under
 **Automatically, in these apps and sites**. Pick one from the list, or type an app or
 executable name, such as `notepad.exe`, and press Enter. For websites, use a
-recognized site name such as `Gmail` from the list. OpenWhisper uses
+recognized site name such as `Gmail` from the list. wjdwisper uses
 the existing window-title recognition, so a browser tab has to identify the
 site. Click a name to remove it. Save the profile. If something keeps it from
 being used automatically, the page says what.

@@ -4,7 +4,7 @@ Status: implemented (2026-10-06), revision 3. Revision 2 followed a four-lens
 design review; revision 3 records the contract changes made while fixing the
 verified findings of the post-merge review (see "Changes after review" at the
 end). This is the shared contract for the parallel work streams that add
-personalization features to OpenWhisper. Every stream reads this first.
+personalization features to wjdwisper. Every stream reads this first.
 
 The coordinator owns this file, CHANGELOG.md, README.md, docs/*.md user
 guides, and the files marked **coordinator-owned** below. Streams report
@@ -44,7 +44,7 @@ Messenger, LinkedIn, Notion, Google Docs…). `app_context_read_text` (default
 off) additionally reads up to 1000 characters before and 200 after the caret,
 plus the selection, through UI Automation TextPattern on Windows. macOS AX
 text reading stays behind a code flag (off) until tested on a Mac. Never for
-password fields, secure input, OpenWhisper's own windows, excluded apps or
+password fields, secure input, wjdwisper's own windows, excluded apps or
 terminals (identity only).
 
 **1 Use of context.** Text before the caret feeds (a) the cleanup prompt as
@@ -187,7 +187,7 @@ meeting starts. Host-kept entries fetch audio first.
 
 **Discoverability.** Settings Home gets a Personalize card filled by page
 modules (dictionary count + Add word, snippets count, Match tone to each app,
-Command Mode shortcut). A dismissible "New in OpenWhisper" tile on Home
+Command Mode shortcut). A dismissible "New in wjdwisper" tile on Home
 (text in `ui_qt/whats_new.py`; `whats_new_seen` holds the note last dismissed).
 
 ## Architecture
@@ -599,7 +599,7 @@ their fixes:
   written because this desktop cannot see other apps' copies. On Linux the
   app asks Qt for Wayland data-control (`QT_WAYLAND_USE_DATA_CONTROL=1`)
   before it starts.
-- In an app OpenWhisper can't identify, Medium and High add no line breaks at
+- In an app wjdwisper can't identify, Medium and High add no line breaks at
   all (paragraphs as well as lists).
 - `ui_qt.widgets.history_playback.stop_all()` stops playback and any pending
   host download; downloads report through a session-long relay.

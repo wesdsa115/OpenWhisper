@@ -4,7 +4,7 @@ Run speech transcription (and optional AI features) on one computer—such as a 
 
 ## Pairing a host and client
 
-1. **On the host:** Open **Settings → Dictation → Remote engine**, choose **Share this computer**, and turn on **Share this computer's engine**. Allow OpenWhisper through the firewall if Windows asks.
+1. **On the host:** Open **Settings → Dictation → Remote engine**, choose **Share this computer**, and turn on **Share this computer's engine**. Allow wjdwisper through the firewall if Windows asks.
 2. **On the client:** Open the same page, choose **Use another computer**, find the host on your network or tailnet, and click **Connect**. Compare the six-digit code on both screens, then click **Allow** on the host only if they match.
    - If the host isn't listed automatically, choose **Enter an address** on the client and **Show a pairing code** on the host.
    - You can also pair directly from Quick Record by selecting **Remote computer** before pairing.
@@ -20,7 +20,7 @@ Open **Stats** and choose a source.
 - **Connected host** shows work your paired host has handled for all its clients. Choose **Week**, **Month**, or **All time**. The charts use the host’s local time. Open this view again or click **Refresh** for new totals.
 - **Hosting** shows work this computer has handled for other devices. This view includes local host controls and is available on computers that support hosting.
 
-Both computers need a version of OpenWhisper that supports **Connected host**, and the host must be sharing. Any paired device can read the report. The totals include all clients, even when only the busiest six appear in the breakdown. Transcripts, device IDs, and storage details stay out of the report. Only the host can reset its counts.
+Both computers need a version of wjdwisper that supports **Connected host**, and the host must be sharing. Any paired device can read the report. The totals include all clients, even when only the busiest six appear in the breakdown. Transcripts, device IDs, and storage details stay out of the report. Only the host can reset its counts.
 
 By default, paired devices see the same computer names as the host. To hide names, turn on **Settings → Models & storage → Host Mode → Hide device names in shared stats** on the host. The next time a client opens or refreshes **Connected host**, it sees **This computer** for itself and numbered labels for other devices. **Hosting** on the host still shows the names.
 
@@ -78,6 +78,6 @@ Install [Tailscale](https://tailscale.com/download) on both computers. Hosts on 
 Connection keys are stored only in the OS credential store. If macOS Keychain refuses to save a connection key:
 
 1. Click **Retry Keychain access** and choose **Allow** or **Always Allow** when prompted.
-2. If no prompt appears, click **Open Keychain Access**, unlock the **login** keychain, check the **OpenWhisper** item's **Access Control**, and retry.
+2. If no prompt appears, click **Open Keychain Access**, unlock the **login** keychain, check the **wjdwisper** item's **Access Control**, and retry.
 
-The approved connection stays in memory while OpenWhisper is running, so retrying does not require another pairing code or approval from the host.
+The approved connection stays in memory while wjdwisper is running, so retrying does not require another pairing code or approval from the host.

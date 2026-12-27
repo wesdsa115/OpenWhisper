@@ -151,7 +151,7 @@ recognized: keys and passwords, your user name, file names, computer names,
 microphones and speakers, and email and network addresses. All are replaced
 with markers such as `[user]` unless you switch them off, and you can add words
 of your own. The logs on the computer are never changed. The check looks for
-what OpenWhisper is known to write, so read through the file before sending it.
+what wjdwisper is known to write, so read through the file before sending it.
 
 If you missed a meeting warning, search for `Meeting error` to see when the
 engine reported a problem and what failed. For a saved audio segment that
@@ -159,7 +159,7 @@ couldn't be transcribed, Meeting Mode keeps the latest warning visible after
 recording ends.
 
 From a terminal, you can also retrieve a day's **raw application log** without
-opening the GUI by running `OpenWhisper --export-log yesterday yesterday.txt`
+opening the GUI by running `wjdwisper --export-log yesterday yesterday.txt`
 or passing a local date such as `2026-11-30`. Source runs use
 `python main.py --export-log yesterday yesterday.txt`. This reads the
 current log and its numbered backups in order and includes multiline
@@ -168,7 +168,7 @@ three 5 MiB backups, so the time covered depends on log volume.
 
 For a hard crash, also look for `openwhisper.crash.log` beside
 `openwhisper.log` in the app's data folder (on installed Windows builds,
-`%LOCALAPPDATA%\OpenWhisper` by default). The crash file can contain
+`%LOCALAPPDATA%\wjdwisper` by default). The crash file can contain
 undated native stack dumps from several sessions. `--export-log` and the files
 themselves are raw: nothing is hidden in them. Review them before sharing.
 
@@ -179,7 +179,7 @@ Users can create a local report without starting the GUI:
 ```sh
 python main.py --diagnostics support.json
 # Installed application:
-OpenWhisper --diagnostics support.json
+wjdwisper --diagnostics support.json
 ```
 
 The command creates a new file and refuses to overwrite an existing one. It
@@ -216,7 +216,7 @@ automatic dictation pastes on local and remote engines.
 | `result_to_paste_s` | Transcript arriving in the UI through shortcut dispatch |
 | `clipboard_stage_s` | Preparing and writing the temporary clipboard contents within that interval |
 
-The target application controls when it inserts the text. OpenWhisper can
+The target application controls when it inserts the text. wjdwisper can
 observe shortcut dispatch only. Clipboard restoration and history persistence
 happen later. Copy-only results, failed or blocked pastes, command rewrites,
 manual pastes and file jobs contribute no samples to these three metrics.

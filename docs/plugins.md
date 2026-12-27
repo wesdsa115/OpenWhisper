@@ -1,8 +1,8 @@
-# OpenWhisper plugins (beta)
+# wjdwisper plugins (beta)
 
 A plugin is one Python file. It can change text before or after AI cleanup, respond to an [automation event](automation.md#events), or do both. For example, a plugin can add a blank line after dictation in a writing app or start a timer when a meeting begins.
 
-Packaged releases include Python. You can run a self-contained plugin without installing Python, pip or Git. OpenWhisper does not install additional dependencies. During the beta, the plugin API may change.
+Packaged releases include Python. You can run a self-contained plugin without installing Python, pip or Git. wjdwisper does not install additional dependencies. During the beta, the plugin API may change.
 
 ## Add and manage plugins
 
@@ -11,11 +11,11 @@ Packaged releases include Python. You can run a self-contained plugin without in
 3. Open **Details**. Check the source, version, triggers and options. **View code** shows the installed copy. If the author publishes a SHA-256 digest through a trusted channel, compare it with the one in Details.
 4. Turn on the plugin and confirm that you trust this copy. Changes apply immediately.
 
-**An enabled plugin runs Python with your account's permissions.** It can read files, start programs and send data over the network, including transcripts. The worker isolates crashes but provides no security sandbox. The trigger list tells you when OpenWhisper calls the code. It cannot restrict what the code does once running. Only enable plugins you trust.
+**An enabled plugin runs Python with your account's permissions.** It can read files, start programs and send data over the network, including transcripts. The worker isolates crashes but provides no security sandbox. The trigger list tells you when wjdwisper calls the code. It cannot restrict what the code does once running. Only enable plugins you trust.
 
 ![Plugins (beta) shows the latest result for each plugin. The demo formatter failed on line 13.](screenshots/plugins-after.png)
 
-Installation checks the header and Python syntax without executing the plugin. OpenWhisper saves a copy in local settings. It never polls GitHub or runs the original file in place. Approval is tied to the installed bytes. The digest identifies those bytes and makes no claim about who wrote them.
+Installation checks the header and Python syntax without executing the plugin. wjdwisper saves a copy in local settings. It never polls GitHub or runs the original file in place. Approval is tied to the installed bytes. The digest identifies those bytes and makes no claim about who wrote them.
 
 To update a plugin, note your options, choose **Details → Remove…**, then install and review the new copy. Removal deletes the local copy and options. Keep the original file if you want to reinstall it. Backups exclude plugins and their options. Restoring a backup replaces the current installation list.
 
@@ -32,7 +32,7 @@ Try dictating twice in Notepad, TextEdit or one of the other listed writing apps
 ## Troubleshoot unexpected behavior
 
 - Choose **Disable all** and repeat the action. If the problem goes away, enable plugins one at a time. Disable all clears approvals, so each plugin needs confirmation again.
-- To pause plugins for one launch while keeping approvals, quit OpenWhisper and set `OPENWHISPER_DISABLE_PLUGINS=1` in its launch environment. You can still inspect and remove plugins.
+- To pause plugins for one launch while keeping approvals, quit wjdwisper and set `OPENWHISPER_DISABLE_PLUGINS=1` in its launch environment. You can still inspect and remove plugins.
 - Check **Details → Recent runs this session** for the trigger, local time, outcome and duration. A plugin exception includes its source line when available. A failed filter keeps the text it received and publishes `filter.failed` with an ID of the form `plugin:example.notes`.
 - The rotating `openwhisper.log` in the data folder records plugin ID, version, a digest prefix, lifecycle changes and run outcomes. Successful live previews are logged at debug level. When reporting an issue, include the plugin ID, version, trigger and whether it also happens with plugins disabled.
 - The app's plugin logs exclude source, options, URLs, transcripts, plugin prints and exception messages. The `--diagnostics` report includes installed and enabled counts, safe mode for that invocation and a `plugins` failure category. Plugin code can keep its own logs independently.
@@ -50,7 +50,7 @@ Save a UTF-8 file named `openwhisper_plugin.py`. This example changes a product 
 #   "version": "1.0.0",
 #   "description": "Use the preferred product spelling after cleanup.",
 #   "triggers": ["after_cleanup"],
-#   "options": {"preferred_name": "OpenWhisper"}
+#   "options": {"preferred_name": "wjdwisper"}
 # }
 # ///
 
@@ -84,7 +84,7 @@ def handle(request, options):
 | `options` | Optional object with up to 12 defaults. Keys start with a lowercase ASCII letter and use lowercase letters, digits or underscores, up to 40 characters. Values can be booleans, integers from −1,000,000 to 1,000,000 or single-line strings up to 1,000 characters. These become controls in Details. |
 | `ranges` | Optional inclusive limits for integer options, for example `{"line_breaks": [0, 2]}`. The default must be within the range. |
 
-Define a top-level synchronous `def handle(request, options):`. Each call starts a fresh Python worker. The arguments are dictionaries. Globals and changes to the options dictionary disappear when the call ends. Use the standard library and test in the packaged app you intend to support. Frozen builds include only the modules bundled with OpenWhisper. Installation fetches no dependencies. The worker receives a limited set of OS, account, display and path environment variables. Keep secrets out of source and options, which are stored as plain text.
+Define a top-level synchronous `def handle(request, options):`. Each call starts a fresh Python worker. The arguments are dictionaries. Globals and changes to the options dictionary disappear when the call ends. Use the standard library and test in the packaged app you intend to support. Frozen builds include only the modules bundled with wjdwisper. Installation fetches no dependencies. The worker receives a limited set of OS, account, display and path environment variables. Keep secrets out of source and options, which are stored as plain text.
 
 **Text filters** receive the [filter request](automation.md#text-filters) with `stage` set to `before_cleanup` or `after_cleanup`. Return `{"text": "replacement"}` to replace the words, `{}` or `None` to keep the original, or `{"cancel": True}` to suppress delivery. Empty replacement text also suppresses delivery. A changed final transcript uses plain text because the original rich formatting may no longer match.
 

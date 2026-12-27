@@ -21,7 +21,7 @@ Leave API keys, tokens, and private recordings out of the report. This is a one-
 
 ## Scope
 
-OpenWhisper runs on your computer and keeps recordings, transcripts, and settings in its data folder. Most features stay on the computer; the ones below listen on a network port, accept credentials, or download and run code, and are where reports are most useful. Defaults are as of 2.8.x. [Network and privacy](docs/network-and-privacy.md) lists every outbound connection.
+wjdwisper runs on your computer and keeps recordings, transcripts, and settings in its data folder. Most features stay on the computer; the ones below listen on a network port, accept credentials, or download and run code, and are where reports are most useful. Defaults are as of 2.8.x. [Network and privacy](docs/network-and-privacy.md) lists every outbound connection.
 
 ### Host Mode and remote engines
 
@@ -49,13 +49,13 @@ Reading history and following live events are on once MCP is on; running actions
 
 ### Automation: webhooks, programs, and text filters
 
-Nothing is configured by default. Webhooks are signed with Standard Webhooks HMAC-SHA256 signatures and never follow redirects. Programs run without a shell, with a time limit, and receive events as JSON on standard input; they inherit your environment minus OpenWhisper's `.env` keys and internal tokens. A text filter added over the API must listen on this computer. MCP Events callbacks must pass a signed challenge and use HTTPS (or HTTP to loopback). Restoring a backup turns webhooks, programs, filters, actions that run something, Host Mode, MCP, and the API permission switches off. See [Automation](docs/automation.md) and [Backup and restore](docs/backup-restore.md).
+Nothing is configured by default. Webhooks are signed with Standard Webhooks HMAC-SHA256 signatures and never follow redirects. Programs run without a shell, with a time limit, and receive events as JSON on standard input; they inherit your environment minus wjdwisper's `.env` keys and internal tokens. A text filter added over the API must listen on this computer. MCP Events callbacks must pass a signed challenge and use HTTPS (or HTTP to loopback). Restoring a backup turns webhooks, programs, filters, actions that run something, Host Mode, MCP, and the API permission switches off. See [Automation](docs/automation.md) and [Backup and restore](docs/backup-restore.md).
 
 ### User plugins
 
 [Plugins](docs/plugins.md) contain executable Python. Users can install a local file or request a public GitHub file over HTTPS. Installation checks the header and syntax without running the plugin. A plugin starts disabled and requires explicit approval for its exact contents. Only desktop Settings can grant approval. Backups exclude plugins, options and approvals.
 
-Workers run with the user's permissions and can access files, programs and the network. Process separation and time limits contain failures but provide no security sandbox. Reports about bypassing consent, changing approved code or leaking data through OpenWhisper's logs are welcome.
+Workers run with the user's permissions and can access files, programs and the network. Process separation and time limits contain failures but provide no security sandbox. Reports about bypassing consent, changing approved code or leaking data through wjdwisper's logs are welcome.
 
 ### Component and model downloads
 
