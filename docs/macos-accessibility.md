@@ -20,7 +20,7 @@ does not authorize auto-paste.
    **Repair old Accessibility entry…**. This resets only Accessibility for
    wjdwisper’s bundle identifier, which can cover multiple installations.
    If repair fails, follow the manual removal steps in setup.
-5. Turn on wjdwisper in **System Settings → Privacy & Security → Accessibility**.
+5. Turn on OpenWhisper in **System Settings → Privacy & Security → Accessibility**.
    If the row disappeared, click **+**, authenticate if asked, select the app
    shown in setup (usually `/Applications/OpenWhisper.app`) and click **Open**.
    Check that the switch is on.

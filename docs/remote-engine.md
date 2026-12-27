@@ -4,7 +4,7 @@ Run speech transcription (and optional AI features) on one computer—such as a 
 
 ## Pairing a host and client
 
-1. **On the host:** Open **Settings → Dictation → Remote engine**, choose **Share this computer**, and turn on **Share this computer's engine**. Allow wjdwisper through the firewall if Windows asks.
+1. **On the host:** Open **Settings → Dictation → Remote engine**, choose **Share this computer**, and turn on **Share this computer's engine**. Allow OpenWhisper through the firewall if Windows asks.
 2. **On the client:** Open the same page, choose **Use another computer**, find the host on your network or tailnet, and click **Connect**. Compare the six-digit code on both screens, then click **Allow** on the host only if they match.
    - If the host isn't listed automatically, choose **Enter an address** on the client and **Show a pairing code** on the host.
    - You can also pair directly from Quick Record by selecting **Remote computer** before pairing.

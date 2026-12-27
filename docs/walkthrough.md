@@ -594,7 +594,7 @@ PDF-then-instructions paste.
   desktop. Recording and global-shortcut behavior still need interactive
   release testing.
 - **macOS:** yes, once wjdwisper has Screen Recording permission. The
-  first snap asks for it; allow wjdwisper in **System Settings → Privacy &
+  first snap asks for it; allow OpenWhisper in **System Settings → Privacy &
   Security → Screen & System Audio Recording**, then reopen wjdwisper.
   Later snaps recheck permission without reopening Settings automatically.
   If the switch is already on, fully quit wjdwisper and launch it again.
