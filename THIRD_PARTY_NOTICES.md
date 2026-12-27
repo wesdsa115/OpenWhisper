@@ -1,6 +1,6 @@
 # Third-party notices
 
-OpenWhisper includes third-party software. OpenWhisper's own source code is
+wjdwisper includes third-party software. wjdwisper's own source code is
 provided under the MIT License in `LICENSE`; bundled dependencies remain under
 their respective licenses.
 
@@ -43,7 +43,7 @@ authors. This notice does not replace those terms.
 
 The native NVIDIA Speech runtimes are also available for Linux x86_64 (CPU and CUDA) and, in the unreleased source integration, Apple Silicon macOS (CPU). These are NeMo-Speech.cpp's own release archives; the Linux CUDA archive includes NVIDIA's CUDA runtime and cuBLAS libraries. Their upstream license files are retained in `nemo-speech/share/licenses`.
 
-The additional Windows x64 backends are downloaded on demand; their model weights and SDKs are not part of the base application bundle. OpenWhisper's MIT license does not relicense these artifacts. Consult the linked upstream license and any notices retained in each downloaded archive before redistribution.
+The additional Windows x64 backends are downloaded on demand; their model weights and SDKs are not part of the base application bundle. wjdwisper's MIT license does not relicense these artifacts. Consult the linked upstream license and any notices retained in each downloaded archive before redistribution.
 
 | Artifact | Upstream project / model card | License |
 | --- | --- | --- |
@@ -58,22 +58,22 @@ The additional Windows x64 backends are downloaded on demand; their model weight
 | Parakeet MLX runtime | [parakeet-mlx](https://github.com/senstella/parakeet-mlx), [Apple MLX](https://github.com/ml-explore/mlx) | Apache-2.0; MIT; dependency licenses retained in installed wheels |
 | Nemotron 3.5 ASR Streaming 0.6B weights | [NVIDIA Nemotron](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) | OpenMDW-1.1 |
 | Qwen3-ASR runtime and 0.6B / 1.7B weights | [Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR), [0.6B](https://huggingface.co/Qwen/Qwen3-ASR-0.6B), [1.7B](https://huggingface.co/Qwen/Qwen3-ASR-1.7B) | Apache-2.0 |
-| Fourier 2B Q8 weights | [Oruk AI Fourier 2B](https://huggingface.co/oruk/oruk-fourier-2b), fine-tuned from Qwen3-ASR 1.7B; [model card and license](https://huggingface.co/oruk/oruk-fourier-2b/blob/8bcce21695e4ba13569c48de6cedffcb8a7576f5/README.md#license) | CC-BY-NC-4.0; Oruk permits personal, noncommercial use in OpenWhisper across devices you own (including Host Mode); commercial use requires a separate license from Oruk; model card downloads with the weights |
+| Fourier 2B Q8 weights | [Oruk AI Fourier 2B](https://huggingface.co/oruk/oruk-fourier-2b), fine-tuned from Qwen3-ASR 1.7B; [model card and license](https://huggingface.co/oruk/oruk-fourier-2b/blob/8bcce21695e4ba13569c48de6cedffcb8a7576f5/README.md#license) | CC-BY-NC-4.0; Oruk permits personal, noncommercial use in wjdwisper across devices you own (including Host Mode); commercial use requires a separate license from Oruk; model card downloads with the weights |
 | Moonshine runtime and English Small / Medium weights | [Moonshine](https://github.com/moonshine-ai/moonshine), [Small](https://huggingface.co/moonshine-ai/moonshine-streaming-small), [Medium](https://huggingface.co/moonshine-ai/moonshine-streaming-medium) | MIT |
 
-The Windows optional runtimes include a Python embedded distribution under the Python Software Foundation license. The Linux and macOS native runtimes use the app's Python interpreter. Qwen also includes PyTorch, Transformers, and their pinned wheel dependencies; Moonshine includes its native SDK and wheel dependencies. Package license files remain in the extracted runtime (including distribution metadata where supplied). NVIDIA CUDA libraries and other native dependencies retain their respective upstream terms. Model attribution identifies NVIDIA, Oruk AI, the Qwen team, and Moonshine AI above; OpenWhisper uses their inference artifacts without retraining them.
+The Windows optional runtimes include a Python embedded distribution under the Python Software Foundation license. The Linux and macOS native runtimes use the app's Python interpreter. Qwen also includes PyTorch, Transformers, and their pinned wheel dependencies; Moonshine includes its native SDK and wheel dependencies. Package license files remain in the extracted runtime (including distribution metadata where supplied). NVIDIA CUDA libraries and other native dependencies retain their respective upstream terms. Model attribution identifies NVIDIA, Oruk AI, the Qwen team, and Moonshine AI above; wjdwisper uses their inference artifacts without retraining them.
 
 Exact versions, source URLs, hashes, and artifact sizes are recorded in [`services/local_asr/models.json`](services/local_asr/models.json) and the `*runtime.json` manifests in that directory. Weight storage sizes and format choices are documented under [Speech models](README.md#speech-models).
 
 ## Other components downloaded on demand
 
-These are installed from **Downloads → Components**, or fetched the first time a feature needs them. Each download is pinned to an exact URL, size, and SHA-256 in [`services/components.py`](services/components.py). OpenWhisper keeps only the files it runs from the Node.js and NVIDIA archives (the `node` executable and the CUDA libraries), so those archives' license files are not copied; their terms are at the links below.
+These are installed from **Downloads → Components**, or fetched the first time a feature needs them. Each download is pinned to an exact URL, size, and SHA-256 in [`services/components.py`](services/components.py). wjdwisper keeps only the files it runs from the Node.js and NVIDIA archives (the `node` executable and the CUDA libraries), so those archives' license files are not copied; their terms are at the links below.
 
 | Component | Artifact | Upstream | License |
 | --- | --- | --- | --- |
 | GPU Acceleration | NVIDIA cuBLAS, NVRTC, and CUDA runtime 12.9 libraries, from NVIDIA's PyPI wheels | [nvidia-cublas-cu12](https://pypi.org/project/nvidia-cublas-cu12/), [CUDA EULA](https://docs.nvidia.com/cuda/eula/index.html) | NVIDIA proprietary (CUDA Toolkit EULA); these libraries are listed as redistributable in its Attachment A |
 | Meeting Intelligence Agent | Node.js 22 LTS runtime | [Node.js](https://nodejs.org), [license](https://github.com/nodejs/node/blob/main/LICENSE) | MIT; bundled libraries such as OpenSSL, libuv, and ICU retain their own licenses |
-| Meeting Intelligence Agent | OpenWhisper's Pi sidecar (`bundle.cjs`), built from [`sidecar/`](sidecar/) | [Pi coding agent](https://github.com/earendil-works/pi) (`@earendil-works/pi-coding-agent`, `@earendil-works/pi-ai`), [TypeBox](https://github.com/sinclairzx81/typebox) | Pi and TypeBox: MIT. The bundle also contains their npm dependencies under MIT, Apache-2.0, BSD-3-Clause, ISC, BlueOak-1.0.0, and 0BSD; exact versions are in [`sidecar/package-lock.json`](sidecar/package-lock.json) |
+| Meeting Intelligence Agent | wjdwisper's Pi sidecar (`bundle.cjs`), built from [`sidecar/`](sidecar/) | [Pi coding agent](https://github.com/earendil-works/pi) (`@earendil-works/pi-coding-agent`, `@earendil-works/pi-ai`), [TypeBox](https://github.com/sinclairzx81/typebox) | Pi and TypeBox: MIT. The bundle also contains their npm dependencies under MIT, Apache-2.0, BSD-3-Clause, ISC, BlueOak-1.0.0, and 0BSD; exact versions are in [`sidecar/package-lock.json`](sidecar/package-lock.json) |
 | Speaker identification (Meeting Mode) | WeSpeaker ResNet34-LM ONNX model, trained on VoxCeleb2 | [Wespeaker/wespeaker-voxceleb-resnet34-LM](https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet34-LM), [WeSpeaker](https://github.com/wenet-e2e/wespeaker) | CC-BY-4.0; model by the WeSpeaker project |
 
 Built-in Whisper aliases use the exact Hugging Face commits in

@@ -1,10 +1,10 @@
 # Unattended updates for a shared speech host
 
-On Omarchy, an updater running under the desktop user's session can call OpenWhisper's D-Bus controls. Continue fetching on your normal schedule and prepare dependencies outside the running installation. Track the revision running in the service separately from the staged revision so a deferred restart stays pending on the next run. When a revision is ready to activate, reserve the host immediately before switching to it and restarting the service.
+On Omarchy, an updater running under the desktop user's session can call wjdwisper's D-Bus controls. Continue fetching on your normal schedule and prepare dependencies outside the running installation. Track the revision running in the service separately from the staged revision so a deferred restart stays pending on the next run. When a revision is ready to activate, reserve the host immediately before switching to it and restarting the service.
 
 ```sh
 gdbus call --session \
-  --dest org.openwhisper.OpenWhisper \
+  --dest org.openwhisper.wjdwisper \
   --object-path /org/openwhisper/OpenWhisper \
   --method org.openwhisper.Control.PrepareUpdate
 ```

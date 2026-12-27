@@ -731,7 +731,7 @@ class SettingsDialog(QDialog):
         # 32 px is a native .ico size, so it stays crisp instead of resampled.
         icon.setPixmap(app_icon().pixmap(32, 32))
         row.addWidget(icon)
-        brand = QLabel("OpenWhisper")
+        brand = QLabel("wjdwisper")
         self.settings_brand = brand
         brand.setObjectName("settingsViewBrand")
         row.addWidget(brand)
@@ -2915,7 +2915,7 @@ class SettingsDialog(QDialog):
         sections_layout.addWidget(self._hotkey_group_title("Walkthroughs"))
         self._add_walkthrough_shortcut_rows(sections_layout, HOTKEYS)
 
-        sections_layout.addWidget(self._hotkey_group_title("OpenWhisper"))
+        sections_layout.addWidget(self._hotkey_group_title("wjdwisper"))
         sections_layout.addWidget(
             self._hotkey_shortcut_row(
                 "enable_disable",

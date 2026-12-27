@@ -13,6 +13,7 @@
 #endif
 
 #define AppName "OpenWhisper"
+#define AppDisplayName "wjdwisper"
 #ifndef OutputPrefix
   #define OutputPrefix AppName
 #endif
@@ -28,9 +29,9 @@
 ; NEVER change it: a new GUID makes Windows treat an upgrade as a second,
 ; separate installation.
 AppId={{CA36AD0A-13B9-4737-87AD-ADB54A28EFC9}
-AppName={#AppName}
+AppName={#AppDisplayName}
 AppVersion={#AppVersion}
-AppVerName={#AppName} {#AppVersion}
+AppVerName={#AppDisplayName} {#AppVersion}
 AppPublisher={#AppPublisher}
 AppPublisherURL={#AppURL}
 AppSupportURL={#AppURL}/docs/
@@ -51,7 +52,7 @@ PrivilegesRequiredOverridesAllowed=dialog
 DefaultDirName={autopf}\{#AppName}
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
-UninstallDisplayName={#AppName}
+UninstallDisplayName={#AppDisplayName}
 UninstallDisplayIcon={app}\{#AppExeName}
 
 ArchitecturesAllowed=x64compatible

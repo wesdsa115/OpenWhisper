@@ -92,7 +92,7 @@ class LoadingScreen(QWidget):
             painter.fillRect(0, 0, w, 3, self.accent_color)
             painter.setPen(self.text_color)
             painter.setFont(scaled_font(18, QFont.Weight.DemiBold))
-            painter.drawText(QRectF(28, 28, w - 56, 40), Qt.AlignmentFlag.AlignLeft, "OpenWhisper")
+            painter.drawText(QRectF(28, 28, w - 56, 40), Qt.AlignmentFlag.AlignLeft, "wjdwisper")
             painter.setPen(self.accent_color)
             painter.setFont(scaled_font(11))
             painter.drawText(QRectF(28, 86, w - 56, 28), Qt.AlignmentFlag.AlignLeft, self.status_text)
@@ -177,7 +177,7 @@ class LoadingScreen(QWidget):
 
         painter.setPen(self.text_color)
         painter.setFont(scaled_font(16, QFont.Weight.Bold))
-        painter.drawText(QRectF(0, h - 90, w, 30), Qt.AlignmentFlag.AlignCenter, "OpenWhisper")
+        painter.drawText(QRectF(0, h - 90, w, 30), Qt.AlignmentFlag.AlignCenter, "wjdwisper")
 
         painter.setPen(self.accent_color)
         painter.setFont(scaled_font(10, QFont.Weight.DemiBold))

@@ -1,6 +1,6 @@
 # Qwen silence handling and file batching
 
-Local investigation of OpenWhisper issues #49 and #48 on October 12, 2026, and
+Local investigation of wjdwisper issues #49 and #48 on October 12, 2026, and
 the batching that shipped for #48 on October 13 ([Batching in the app](#batching-in-the-app-48)).
 
 ## Silence fix (#49)

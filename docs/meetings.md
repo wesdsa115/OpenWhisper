@@ -8,7 +8,7 @@ Before your first meeting, setup checks speech transcription and live speaker la
 
 - **Local speech:** Checks model files and offers to download missing ones. Unless you save a meeting-specific model, compatible computers reuse your selected native Parakeet model.
 - **Remote speech:** Contacts your paired host and checks that its active model supports meetings. If the host is unavailable, choose **Recheck speech and speakers** once it is ready (this keeps your audio check results).
-- **Audio check:** Choose **Check audio** and say a few words. OpenWhisper then plays a short tone through your default speakers or headphones to test system audio, reports microphone and system audio results separately, and discards the test audio.
+- **Audio check:** Choose **Check audio** and say a few words. wjdwisper then plays a short tone through your default speakers or headphones to test system audio, reports microphone and system audio results separately, and discards the test audio.
 - **Warnings and fallbacks:** If you start with a warning, the start button describes the limitation. On macOS before 14.2, denied system-audio permission offers a microphone-only start. Linux preview hosts include the same setup.
 
 ## Running a meeting

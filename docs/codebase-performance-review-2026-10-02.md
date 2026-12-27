@@ -1,4 +1,4 @@
-# OpenWhisper performance and cleanup review
+# wjdwisper performance and cleanup review
 
 Reviewed October 2, 2026, against checkout `6089571` and the current working-tree changes.
 

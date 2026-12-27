@@ -1,8 +1,8 @@
-# OpenWhisper competitive feature gaps
+# wjdwisper competitive feature gaps
 
-December 13, 2026 · [OpenWhisper 2.9.13](../_version.py) · Local main at `736137ca`
+December 13, 2026 · [wjdwisper 2.9.13](../_version.py) · Local main at `736137ca`
 
-**Build automatic profiles first.** OpenWhisper already recognizes the destination app and already knows how to format dictation for a task. Connecting those two features would let one shortcut produce a support ticket in Jira, an email in Gmail, and ordinary dictation elsewhere. The strongest larger opportunity is to give imported recordings the speaker labels, playback navigation, and export options users expect from meeting software.
+**Build automatic profiles first.** wjdwisper already recognizes the destination app and already knows how to format dictation for a task. Connecting those two features would let one shortcut produce a support ticket in Jira, an email in Gmail, and ordinary dictation elsewhere. The strongest larger opportunity is to give imported recordings the speaker labels, playback navigation, and export options users expect from meeting software.
 
 The closest competitor in this review is **[OpenWhispr](https://github.com/OpenWhispr/openwhispr/blob/main/README.md)**, a separate open-source project spelled without the second “e.” It competes across desktop dictation, local models, meeting notes, and agents. Its local recognition of returning speakers and speaker detection on imports make those particularly relevant comparisons.
 
@@ -10,7 +10,7 @@ The closest competitor in this review is **[OpenWhispr](https://github.com/OpenW
 
 Ranked by expected usefulness to desktop users, reuse of existing work, and breadth of competitor support. These are product judgments. We have no usage, conversion, or willingness-to-pay data for these features.
 
-| Rank | What competitors do | What OpenWhisper has today | First version to test |
+| Rank | What competitors do | What wjdwisper has today | First version to test |
 | --- | --- | --- | --- |
 | 1 | [VoiceInk](https://tryvoiceink.com/docs/mode-triggers) and [Superwhisper](https://superwhisper.com/changelog) activate modes by app or website. [VoiceInk modes](https://tryvoiceink.com/docs/mode-settings) can set the language, speech model, AI provider and prompt. | [Styles](personalize.md#styles-and-app-awareness) change tone by app. [Profiles](cleanup-profiles.md) use a picker or dedicated shortcut and share a cleanup model. | Add “Use automatically in…” to a profile. Explicit shortcuts win, then site, then app, then standard dictation. Show the active profile before recording. Keep the existing provider and AI consent settings. |
 | 2 | [OpenWhispr](https://github.com/OpenWhispr/openwhispr/blob/main/README.md), [Buzz](https://github.com/chidiwilliams/buzz/blob/main/README.md) and [MacWhisper](https://docs.macwhisper.com/article/57-macwhisper-command-line-tool) label speakers on imported media. Buzz and MacWhisper also export SRT and VTT subtitles. | [Uploads](../services/speech/batch_upload.py) queue and combine text. [Meetings](export-support.md) have timestamped speakers. Neither export menu offers subtitle files. | Offer **Import as meeting** for a recorded interview. Preserve source timings, allow speaker relabeling and click-to-play, then export captions. Start with one local engine that returns timestamps. |
@@ -64,6 +64,6 @@ Ranked by expected usefulness to desktop users, reuse of existing work, and brea
 
 ## Scope and evidence
 
-I compared 14 products and built-in tools selected for overlap with desktop dictation, transcription or meeting notes. The links point to vendor documentation, project repositories, release notes and one OpenWhisper issue. This is a feature comparison based on documentation and source inspection. I did not benchmark accuracy, install competitors, verify every subscription entitlement, or rank vendors by market share. Platform and plan restrictions may apply.
+I compared 14 products and built-in tools selected for overlap with desktop dictation, transcription or meeting notes. The links point to vendor documentation, project repositories, release notes and one wjdwisper issue. This is a feature comparison based on documentation and source inspection. I did not benchmark accuracy, install competitors, verify every subscription entitlement, or rank vendors by market share. Platform and plan restrictions may apply.
 
-I excluded features OpenWhisper already supports, including [learned vocabulary, snippets, styles and selection rewrites](personalize.md), [local and remote speech engines](speech-models.md), [meeting insights](meeting-intelligence.md), [agent access](mcp.md) and [annotated walkthroughs](walkthrough.md). Plugins and external agents may already bridge some of the built-in workflow gaps above.
+I excluded features wjdwisper already supports, including [learned vocabulary, snippets, styles and selection rewrites](personalize.md), [local and remote speech engines](speech-models.md), [meeting insights](meeting-intelligence.md), [agent access](mcp.md) and [annotated walkthroughs](walkthrough.md). Plugins and external agents may already bridge some of the built-in workflow gaps above.

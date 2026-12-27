@@ -1,4 +1,4 @@
-# OpenWhisper performance implementation
+# wjdwisper performance implementation
 
 Implementation of the 15 recommendations in the [October 2 audit](../docs/codebase-performance-review-2026-10-02.md), October 3, 2026. Work was divided across desktop, dashboard, meeting processing/state, and test consolidation, with integration checks in the shared checkout. Pre-existing working-tree changes were preserved.
 

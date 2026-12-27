@@ -1,4 +1,4 @@
-# TypeSafe in OpenWhisper: new use cases benchmarked against human labels
+# TypeSafe in wjdwisper: new use cases benchmarked against human labels
 
 Run: September 18, 2026. Model `jev-1.13.0` via `POST https://api.typesafe.ai/v1/systemone`. The harness lives in `benchmarks/typesafe_human_labels/`; per-experiment metrics and summaries are in `benchmarks/typesafe_human_labels/results/summary.json` (per-request rows were kept out of the repository). Every number below comes from those artifacts. The features that followed from this report are described in [typesafe-fast-judgments.md](typesafe-fast-judgments.md).
 

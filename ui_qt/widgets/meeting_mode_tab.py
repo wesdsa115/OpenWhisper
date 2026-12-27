@@ -1489,7 +1489,7 @@ class MeetingModeTab(QWidget):
             "AI insights off: the recording and transcript are kept,\n"
             "with no live notes and no final report."
         )
-        builtin_card = _NoteTakerCard("OpenWhisper", "Live notes and a final report.")
+        builtin_card = _NoteTakerCard("wjdwisper", "Live notes and a final report.")
         own_card = _NoteTakerCard("My own agent", "Claude Code, Codex or any MCP agent.")
         own_hint = (
             "An agent you run follows the meeting over MCP and posts the notes.\n"

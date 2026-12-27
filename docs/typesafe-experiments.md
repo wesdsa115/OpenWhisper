@@ -1,4 +1,4 @@
-# TypeSafe experiments for OpenWhisper
+# TypeSafe experiments for wjdwisper
 
 Run on September 17, 2026 (Pacific time; artifacts timestamped September 18 UTC).
 Recommendation: start with an **optional advisory citation verifier** for meeting
@@ -92,7 +92,7 @@ confidence and 0.55 intent probability. The gate deferred it correctly.
 
 Only seven of 16 intended email/ticket outputs qualified for a suggestion. The
 simple keyword comparator scored 15/24; it is an experiment baseline, not the
-app's current behavior. OpenWhisper currently uses explicit profile selection.
+app's current behavior. wjdwisper currently uses explicit profile selection.
 Retain that behavior and consider suggestions only as an optional convenience.
 
 ## Batching and repeatability

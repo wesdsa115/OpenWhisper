@@ -198,7 +198,7 @@ the walkthrough with its **Snap** and **Done**.
 ### Auto Mode on Windows and macOS
 
 Turn on **Auto Mode** in the Walkthrough tab's **Capture** section, then start recording.
-Keep talking as you work. After a left or right click outside OpenWhisper,
+Keep talking as you work. After a left or right click outside wjdwisper,
 Auto Mode waits briefly for the screen to update and saves the clicked
 monitor. Several quick clicks become one screenshot. Each saved image
 closes a section of narration and appears in the live column.
@@ -220,7 +220,7 @@ pending drawing before finishing; pausing or cancelling discards it.
 **Instant** keeps the existing capture-on-release behavior.
 
 On macOS, allow **Screen & System Audio Recording** in **System Settings
-› Privacy & Security**, then reopen OpenWhisper. Auto Mode uses macOS's
+› Privacy & Security**, then reopen wjdwisper. Auto Mode uses macOS's
 passive mouse monitor; watching clicks needs no additional Accessibility or
 Input Monitoring grant. The toolbar stays visible while you work in another
 app, including full-screen Spaces. Leaving drawing returns focus to that
@@ -271,7 +271,7 @@ from the desktop. Saved screenshots keep their annotations. **F8** and
 **F9** work while the drawing toolbar is open, even with another app in
 focus. Hover over either button to see its shortcut. While drawing, you can
 also use **K** for Keep marks and **C** for Clear marks. The tooltip shows
-the drawing shortcut if the function key is already assigned in OpenWhisper.
+the drawing shortcut if the function key is already assigned in wjdwisper.
 Tool keys and **S** work while drawing.
 
 The arrow beside Draw and the Screenshot shortcut take manual screenshots.
@@ -367,7 +367,7 @@ agent itself. Separate file and text pastes let chat apps receive both even
 when they would choose only one format from a combined clipboard.
 
 For both in one action, click your chat's message box and press
-**Ctrl+Shift+F12** (**Paste latest walkthrough**). OpenWhisper pastes the newest
+**Ctrl+Shift+F12** (**Paste latest walkthrough**). wjdwisper pastes the newest
 completed walkthrough's PDF, waits briefly for the chat to read it, then pastes
 the instructions. An AI write-up is used when available. This works independently
 of the default copy format and the Auto-paste setting, and does not send the
@@ -431,7 +431,7 @@ version it shows, saving your edits first.
 T3 Code is reached through its own `t3` command, so T3 Code must be open and
 the command installed (**Install** next to **t3 command** in T3 Code's
 **Settings → About**). The `t3` command lists one project's threads at a time
-and has no list of projects, so OpenWhisper reads T3 Code's project list from
+and has no list of projects, so wjdwisper reads T3 Code's project list from
 its database on this computer, read-only. T3 Code on another computer isn't
 reachable this way.
 
@@ -523,7 +523,7 @@ terminals each take the form they want.
 walkthrough up for you: Claude Code, Codex or OpenCode, whichever you choose
 under **Agent**, if you have it installed and signed in. It is off by
 default. Once the as-spoken documents are written, the agent replies with a
-document in Markdown. OpenWhisper lays that out in the same style as
+document in Markdown. wjdwisper lays that out in the same style as
 `write-up.pdf`, `write-up.docx` and `write-up.md`, and those are what get delivered.
 The card and status report the copy or, for Agent with Auto-paste on, the
 PDF-then-instructions paste.
@@ -565,7 +565,7 @@ PDF-then-instructions paste.
   still shows.
 - **Colours and a font.** Markdown has neither, so when a note or your
   instructions ask for them, the agent starts its reply with a small block
-  (`text color`, `heading color`, `font`). OpenWhisper applies it to
+  (`text color`, `heading color`, `font`). wjdwisper applies it to
   `write-up.pdf` and `write-up.docx` and keeps it out of `write-up.md`. Colours are CSS names or
   `#rrggbb`. A colour Qt can't read is ignored, and a font you don't have
   falls back to the usual one. Links keep their own colour.
@@ -593,12 +593,12 @@ PDF-then-instructions paste.
   review, and PDF generation were smoke-tested on Jed's live Hyprland
   desktop. Recording and global-shortcut behavior still need interactive
   release testing.
-- **macOS:** yes, once OpenWhisper has Screen Recording permission. The
-  first snap asks for it; allow OpenWhisper in **System Settings → Privacy &
-  Security → Screen & System Audio Recording**, then reopen OpenWhisper.
+- **macOS:** yes, once wjdwisper has Screen Recording permission. The
+  first snap asks for it; allow wjdwisper in **System Settings → Privacy &
+  Security → Screen & System Audio Recording**, then reopen wjdwisper.
   Later snaps recheck permission without reopening Settings automatically.
-  If the switch is already on, fully quit OpenWhisper and launch it again.
-  If this persists after an update, remove OpenWhisper from the permission
+  If the switch is already on, fully quit wjdwisper and launch it again.
+  If this persists after an update, remove wjdwisper from the permission
   list with **−**, add the updated `/Applications/OpenWhisper.app` with **+**,
   enable it, and reopen the app. When upgrading from an older ad-hoc build
   to a Developer ID release (2.9.11 or later), macOS may still show the old

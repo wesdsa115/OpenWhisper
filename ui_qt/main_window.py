@@ -230,7 +230,7 @@ class CustomTitleBar(QFrame):
         layout.addWidget(self.menu_bar, 0, Qt.AlignmentFlag.AlignVCenter)
 
     def _build_title_label(self, layout: QHBoxLayout) -> None:
-        self.title_label = QLabel("OpenWhisper")
+        self.title_label = QLabel("wjdwisper")
         self.title_label.setStyleSheet(self._TITLE_LABEL_STYLE)
         layout.addWidget(self.title_label)
 
@@ -487,7 +487,7 @@ class MainWindow(QMainWindow):
 
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("OpenWhisper")
+        self.setWindowTitle("wjdwisper")
         self._compositor_managed = compositor_managed()
 
         # Keep the explicit Window type flag: setWindowFlags() replaces *all*
@@ -1757,7 +1757,7 @@ class MainWindow(QMainWindow):
             self.tabbed_content.show()
             self.history_edge_tab.show()
             self.history_sidebar.show()
-            self.title_bar.title_label.setText("OpenWhisper")
+            self.title_bar.title_label.setText("wjdwisper")
             if self._pre_host_geometry is not None and not self._compositor_managed:
                 self.setGeometry(self._pre_host_geometry)
             else:

@@ -138,7 +138,7 @@ class AppUpdateDialog(QDialog):
             Callable[[UpdateCheckResult], None]
         ] = None
 
-        self.setWindowTitle("OpenWhisper Updates")
+        self.setWindowTitle("wjdwisper Updates")
         self.setMinimumWidth(520)
         self.setModal(True)
         self._setup_ui()

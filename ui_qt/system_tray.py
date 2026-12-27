@@ -76,7 +76,7 @@ class SystemTrayManager(QSystemTrayIcon):
 
     def _setup_icon(self):
         self.setIcon(app_icon())
-        self.setToolTip("OpenWhisper")
+        self.setToolTip("wjdwisper")
 
     def _setup_menu(self):
         # Keep ordinary actions for tray hosts that export a menu over D-Bus.
@@ -341,7 +341,7 @@ class SystemTrayManager(QSystemTrayIcon):
             tray_icon("users-amber.svg", "danger-text-soft" if meeting else "success-text-strong")
         )
         self.launcher.set_status(status, tone, icon)
-        parts = ["OpenWhisper"]
+        parts = ["wjdwisper"]
         if status != "Idle":
             parts.append(status)
         if self._update_version:

@@ -445,7 +445,7 @@ def _show_startup_error(message: str) -> None:
         from PyQt6.QtWidgets import QApplication, QMessageBox
 
         app = QApplication.instance() or QApplication([])
-        QMessageBox.critical(None, "OpenWhisper", message)
+        QMessageBox.critical(None, "wjdwisper", message)
         del app
     except Exception:
         # The stderr message remains available when Qt itself cannot start.

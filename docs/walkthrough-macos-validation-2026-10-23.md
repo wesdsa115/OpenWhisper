@@ -50,9 +50,9 @@ diagnostics of the application's own floating windows.
 | Flow | Observed result |
 | --- | --- |
 | Start and finish from Quick Record | Recording, transcription, saved documents, and History entry completed. |
-| Configured shortcuts while OpenWhisper is active | Start, screenshot, keep, finish, and cancel worked. |
+| Configured shortcuts while wjdwisper is active | Start, screenshot, keep, finish, and cancel worked. |
 | Floating Snap and Done | Mouse clicks worked. Done kept the screenshot still being annotated and finished the recording. |
-| Actual foreground-app switch during recording | Opened Preview's native Help command. macOS reported `com.apple.helpviewer` in front and OpenWhisper inactive, while both the pill and column remained natively visible. |
+| Actual foreground-app switch during recording | Opened Preview's native Help command. macOS reported `com.apple.helpviewer` in front and wjdwisper inactive, while both the pill and column remained natively visible. |
 | Foreground focus after screenshots | Escape and Enter each returned foreground focus to Help Viewer; both floating windows stayed visible and recording continued. |
 | Retina crop and annotation | Box, arrow, text, numbered step, pen, highlighter, and color controls were exercised; saved PNGs retained annotations. |
 | Undo/redo | Control+Z and Control+Shift+Z worked. |
@@ -79,7 +79,7 @@ Microphone capture included room audio as well as synthetic narration. These
 checks validate the recording/transcription workflow, not recognition accuracy.
 
 The focus check used a Mac Command-click on Snap to avoid the driver's
-ordinary click path activating OpenWhisper before delivering the click.
+ordinary click path activating wjdwisper before delivering the click.
 Read-only tracing confirmed Help Viewer was the app remembered by the
 production focus-handoff code, and confirmed that the OS foreground app
 returned to Help Viewer after both screenshot outcomes. This establishes

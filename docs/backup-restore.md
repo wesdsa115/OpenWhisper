@@ -21,19 +21,19 @@ The app waits for recording, transcription, and meeting processing to finish bef
 
 1. Choose **Choose backup…** and inspect its date, app version, size, recording status, and any warnings.
 2. Choose **Restore and restart** and confirm replacement of local data.
-3. OpenWhisper validates and stages the contents, closes its data writers, then restarts. It applies the restore before opening settings or SQLite.
+3. wjdwisper validates and stages the contents, closes its data writers, then restarts. It applies the restore before opening settings or SQLite.
 
 Restore replaces local settings, history, meeting data, recordings, and captures with the archive's contents. This is a replacement, not a merge. Current owned data is retained under `.openwhisper-restore/previous-<date>-<id>` in the application data directory; its location appears on the backup page after restart. The recovery copy is kept separately from automatic backup retention.
 
 After restoring a host, pair each client again, then open **Settings → Remote engine → Paired computers → Recover stored records…** on the host. Choose the old computer's record group and its new pairing, then choose **Recover records**. This grants that pairing access to the old records alongside anything it has already saved under its new pairing. Computer names alone never grant access. Repeat for each old record group that belongs to that client. The client can then refresh History or Past Meetings, or bring the records back. Removing the pairing and keeping its records makes those groups available for recovery again.
 
-Other OpenWhisper windows and History API processes using this data directory must be closed before the restart can apply a restore. If another process is still running, startup explains the conflict and leaves the restore pending. Close the other process and start OpenWhisper again.
+Other wjdwisper windows and History API processes using this data directory must be closed before the restart can apply a restore. If another process is still running, startup explains the conflict and leaves the restore pending. Close the other process and start wjdwisper again.
 
-An interrupted file swap is journaled so the next start can recover before opening the database. Validation or staging failure leaves current data in place. If restart itself fails, start OpenWhisper manually; the staged restore remains pending.
+An interrupted file swap is journaled so the next start can recover before opening the database. Validation or staging failure leaves current data in place. If restart itself fails, start wjdwisper manually; the staged restore remains pending.
 
 ## Automatic backups
 
-Automatic backups are **Off** by default. Choose **Daily** or **Weekly**, an existing destination folder, and how many automatic archives to retain, then save those settings. Automatic backups include recordings and run only while OpenWhisper is open and idle. Missed backups wait until the app is available; a disconnected drive does not cause a fallback to a different location.
+Automatic backups are **Off** by default. Choose **Daily** or **Weekly**, an existing destination folder, and how many automatic archives to retain, then save those settings. Automatic backups include recordings and run only while wjdwisper is open and idle. Missed backups wait until the app is available; a disconnected drive does not cause a fallback to a different location.
 
 The calendar marks the latest backup with a solid dot and planned automatic backups with an outlined dot. Select a date to see its status, use the arrows to browse months, or choose **Today** to return to the current date. Planned dates follow the saved schedule; save any frequency changes with **Save schedule**. Dates can shift when the app is closed or busy. The calendar shows the latest saved backup, rather than a full archive history.
 

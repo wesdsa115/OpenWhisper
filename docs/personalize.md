@@ -66,7 +66,7 @@ synced, backed up or read by enabled tools and filters.
 
 ## Styles and app awareness
 
-OpenWhisper notices which app you're dictating into, and in a browser sites
+wjdwisper notices which app you're dictating into, and in a browser sites
 such as Gmail, Slack or Notion, using the operating system's own window
 information. That stays on this computer.
 
@@ -83,7 +83,7 @@ On **Settings → Personalize → Styles** (the *Apps & styles* page):
   continue your sentence with the right spacing and capitals and spell names
   the way they already appear nearby. That text goes only to your AI cleanup
   provider with the dictation and is never saved. Password fields, terminals,
-  OpenWhisper's own windows and apps on **Never read from** are never read.
+  wjdwisper's own windows and apps on **Never read from** are never read.
 
 ## Cleanup levels
 
@@ -134,7 +134,7 @@ dictation in progress and never reloads the engine.
   notes save automatically and are included in backups.
 - **Stats** (View → Stats or the tray) shows the words you dictated over the
   last 7 days, 30 days or all time, with time saved, speaking pace and your
-  day streak. Below that, **Across OpenWhisper** has a row for each other
+  day streak. Below that, **Across wjdwisper** has a row for each other
   feature you have used: meetings, audio files, walkthroughs, actions,
   commands, snippets and dictionary corrections, each with a small trend.
   Click a row to open that feature's past items or its Settings page.

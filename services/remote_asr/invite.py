@@ -178,7 +178,7 @@ def edition_display_label() -> str:
 
         return str(edition_label())
     except ImportError:
-        return "OpenWhisper Client" if is_client_only_edition() else "OpenWhisper"
+        return "wjdwisper Client" if is_client_only_edition() else "wjdwisper"
 
 
 def resolve_settings_key(attr_name: str, fallback_key: str) -> Any:
