@@ -293,5 +293,5 @@ def test_title_names_a_beta_release():
 
     stable = _result()
     beta = replace(stable, release=replace(stable.release, prerelease=True))
-    assert AppUpdateDialog(stable)._title_text() == "OpenWhisper 2.2.0 is available"
-    assert AppUpdateDialog(beta)._title_text() == "OpenWhisper 2.2.0 beta is available"
+    assert AppUpdateDialog(stable)._title_text() == "wjdwisper 2.2.0 is available"
+    assert AppUpdateDialog(beta)._title_text() == "wjdwisper 2.2.0 beta is available"

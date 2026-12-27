@@ -2000,7 +2000,7 @@ class TestApplicationController:
             export.assert_not_called()
         if choice in ("cancel", "write_error"):
             acknowledge.assert_not_called()
-            assert "Restart OpenWhisper" in controller.ui_controller.statuses[-1]
+            assert "Restart wjdwisper" in controller.ui_controller.statuses[-1]
         else:
             acknowledge.assert_called_once_with()
         assert source.exists() == (choice != "discard")
@@ -3695,7 +3695,7 @@ class TestApplicationController:
             controller.ui_controller.component_install_results[-1]
         )
         assert success
-        assert "Restart OpenWhisper" in message
+        assert "Restart wjdwisper" in message
         assert self.settings.all_settings["whisper_device"] == "cpu"
         assert reload_requests == []
 

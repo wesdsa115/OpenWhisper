@@ -1438,7 +1438,7 @@ def test_host_mode_swaps_the_tabs_for_the_dashboard_and_back(window):
     assert window.history_edge_tab.isVisibleTo(window)
     assert not window.host_dashboard.isVisibleTo(window)
     assert window.geometry() == normal
-    assert window.title_bar.title_label.text() == "OpenWhisper"
+    assert window.title_bar.title_label.text() == "wjdwisper"
     assert window.sidebar_action.isEnabled() and window.compact_action.isEnabled()
     assert not window.host_mode_action.isChecked()
     assert settings_manager.get(SettingsKey.HOST_MODE) is False

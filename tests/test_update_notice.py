@@ -115,7 +115,7 @@ def test_up_to_date_result_withdraws_the_notice():
     controller.finish(_result(status=UpdateStatus.UP_TO_DATE, version="2.1.1"))
     assert _notice(controller) == ""
     assert _tray(controller) == ""
-    assert controller.tray_manager.toolTip() == "OpenWhisper"
+    assert controller.tray_manager.toolTip() == "wjdwisper"
 
 
 def test_notices_follow_the_notify_setting():

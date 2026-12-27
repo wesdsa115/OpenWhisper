@@ -318,10 +318,10 @@ class AppUpdateDialog(QDialog):
             release = self._result.release
             latest = release.version if release else "a new version"
             beta = " beta" if release is not None and release.prerelease else ""
-            return f"OpenWhisper {latest}{beta} is available"
+            return f"wjdwisper {latest}{beta} is available"
         if self._result.status == UpdateStatus.DEVELOPMENT:
             return "This is a development build"
-        return "OpenWhisper is up to date"
+        return "wjdwisper is up to date"
 
     def _body_text(self) -> str:
         if self._result is None:

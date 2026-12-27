@@ -48,7 +48,7 @@ Download a package from [Releases](https://github.com/Knuckles92/OpenWhisper/rel
 | Platform | Install |
 | --- | --- |
 | Windows | Run `OpenWhisper-Setup-<version>.exe` (slim; downloads your speech model on first use) or `OpenWhisper-AllInOne-Setup-<version>.exe` (ready offline out of the box). Installs per-user without admin rights and upgrades in place. |
-| macOS | Open the `.dmg` and drag wjdwisper into Applications. Requires Apple Silicon and macOS 14+. Both the full app and Client are signed with Developer ID and notarized by Apple. Intel Macs run [from source](#run-from-source). |
+| macOS | Open the `.dmg` and drag OpenWhisper into Applications. Requires Apple Silicon and macOS 14+. Both the full app and Client are signed with Developer ID and notarized by Apple. Intel Macs run [from source](#run-from-source). |
 | Linux | Install the `.deb` on Debian 12+ / Ubuntu 22.04+, or `.pkg.tar.zst` on Arch-compatible distributions (`OpenWhisper-*` slim or `OpenWhisper-AllInOne-*`). Requires x86_64. |
 
 On Linux, install with your package manager (replacing `<version>` with your download):
@@ -120,7 +120,7 @@ Run `.\install.cmd` (PowerShell on Windows) or `./install.sh` (macOS/Linux) once
 
 ## Updates
 
-Packaged installs check GitHub Releases on launch and every 4 hours (sending only the app version) and show an **Update to x.y.z** button when a newer build is available. Check manually via **wjdwisper → Check for Updates** (macOS) or **Help → Check for Updates** (Windows/Linux), or turn off automatic checks in **Settings → App → General → Updates**. Opt into prereleases with **Get beta updates** in the same section (see [Beta releases](docs/beta-releases.md)).
+Packaged installs check GitHub Releases on launch and every 4 hours (sending only the app version) and show an **Update to x.y.z** button when a newer build is available. Check manually via **OpenWhisper → Check for Updates** (macOS) or **Help → Check for Updates** (Windows/Linux), or turn off automatic checks in **Settings → App → General → Updates**. Opt into prereleases with **Get beta updates** in the same section (see [Beta releases](docs/beta-releases.md)).
 
 - **Windows:** Apply the in-app update or follow the setup prompt.
 - **macOS:** Verified updates install and restart automatically (or open the verified DMG if self-replacement isn't possible).
